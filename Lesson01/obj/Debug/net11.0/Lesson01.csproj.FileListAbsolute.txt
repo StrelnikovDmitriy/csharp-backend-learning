@@ -1,0 +1,16 @@
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\bin\Debug\net11.0\Lesson01.exe
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\bin\Debug\net11.0\Lesson01.deps.json
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\bin\Debug\net11.0\Lesson01.runtimeconfig.json
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\bin\Debug\net11.0\Lesson01.runtimeconfig.dev.json
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\bin\Debug\net11.0\Lesson01.dll
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\bin\Debug\net11.0\Lesson01.pdb
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.GeneratedMSBuildEditorConfig.editorconfig
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.AssemblyInfoInputs.cache
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.AssemblyInfo.cs
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.csproj.CoreCompileInputs.cache
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.dll
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\refint\Lesson01.dll
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.pdb
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.genruntimeconfig.cache
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\ref\Lesson01.dll
+C:\03.02.2025\Projects\1\BackendLearning\Lesson01\obj\Debug\net11.0\Lesson01.csproj.Up2Date
