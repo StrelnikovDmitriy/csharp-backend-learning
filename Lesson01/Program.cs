@@ -1,77 +1,78 @@
-﻿using System.Text.RegularExpressions;
+﻿// Задача №1 — User Profile
 
-// Задача №1 — User Profile
+string nameTask1 = "Alex";
+int ageTask1 = 25;
+string positionTask1 = "Frontend Developer";
+int experienceTask1 = 2;
+bool employedTask1 = true;
+decimal salaryTask1 = 2500.50M;
 
-//string nameTask1 = "Alex";
-//int ageTask1 = 25;
-//string positionTask1 = "Frontend Developer";
-//int experienceTask1 = 2;
-//bool employedTask1 = true;
-//decimal salaryTask1 = 2500.50M;
+Console.WriteLine($"""
+    === Developer Profile ===
 
-//Console.WriteLine("=== Developer Profile ===\r\n\r\n" +
-//    $"Name: {nameTask1}\r\n" +
-//    $"Age: {ageTask1}\r\n" +
-//    $"Position: {positionTask1}\r\n" +
-//    $"Experience: {experienceTask1} years\r\n" +
-//    $"Employed: {employedTask1}\r\n" +
-//    $"Salary: {salaryTask1} EUR\r\n\r\n");
+    Name: {nameTask1}
+    Age: {ageTask1}
+    Position: {positionTask1}
+    Experience: {experienceTask1} years
+    Employed: {employedTask1}
+    Salary: {salaryTask1} EUR
+    """);
 
 // Задача №2 — Salary Calculator
 string? enterUser = String.Empty;
 
-//Console.Write("Ваше имя: ");
+Console.Write("Ваше имя: ");
 
-//string? nameUser = Console.ReadLine();
+string? nameUser = Console.ReadLine();
 
-//Console.WriteLine("");
+Console.WriteLine("");
 
 bool loop = true;
-//decimal salary = 0;
+decimal salary = 0;
 
-//while (loop)
-//{
-//    Console.Write("Месячная зарплата: ");
+while (loop)
+{
+    Console.Write("Месячная зарплата: ");
 
-//    enterUser = Console.ReadLine();
+    enterUser = Console.ReadLine();
 
-//    if (decimal.TryParse(enterUser, out salary) && salary >= 0)
-//    {
-//        loop = false;
-//    }
-//    else
-//    {
-//        Console.WriteLine("Неверные данные. Попробуйте еще раз!");
-//    }
-//}
+    if (decimal.TryParse(enterUser, out salary) && salary >= 0)
+    {
+        loop = false;
+    }
+    else
+    {
+        Console.WriteLine("Неверные данные. Попробуйте еще раз!");
+    }
+}
 
-//loop = true;
-//int bonus = 0;
+loop = true;
+int bonus = 0;
 
-//while (loop)
-//{
-//    Console.Write("Бонусы в процентах: ");
+while (loop)
+{
+    Console.Write("Бонусы в процентах: ");
 
-//    enterUser = Console.ReadLine();
+    enterUser = Console.ReadLine();
 
-//    if (int.TryParse(enterUser, out bonus) && bonus >= 0 && bonus <= 100)
-//    {
-//        loop = false;
-//    }
-//    else
-//    {
-//        Console.WriteLine("Неверные данные. Попробуйте еще раз!");
-//    }
-//}
+    if (int.TryParse(enterUser, out bonus) && bonus >= 0 && bonus <= 100)
+    {
+        loop = false;
+    }
+    else
+    {
+        Console.WriteLine("Неверные данные. Попробуйте еще раз!");
+    }
+}
 
-//decimal annualSalary = salary * 12;
-//decimal annualBonus = annualSalary * bonus / 100;
-//decimal totalIncome = annualSalary + annualBonus;
+decimal annualSalary = salary * 12;
+decimal annualBonus = annualSalary * bonus / 100;
+decimal totalIncome = annualSalary + annualBonus;
 
-//Console.WriteLine($"Разработчик {nameUser}");
-//Console.WriteLine($"Годовая зарплата {annualSalary}");
-//Console.WriteLine($"Годовой бонус {annualBonus}");
-//Console.WriteLine($"Общий доход {totalIncome}");
+Console.WriteLine($"Разработчик {nameUser}");
+Console.WriteLine($"Годовая зарплата {annualSalary}");
+Console.WriteLine($"Годовой бонус {annualBonus}");
+Console.WriteLine($"Общий доход {totalIncome}");
 
 // Задача №3 — User Registration
 
@@ -84,7 +85,7 @@ while (loop)
 
     enterUser = Console.ReadLine() ?? string.Empty;
 
-    if (!String.IsNullOrWhiteSpace(enterUser) && enterUser?.Length >= 2)
+    if (!String.IsNullOrWhiteSpace(enterUser) && enterUser.Length >= 2)
     {
         nameTask3 = enterUser;
         loop = false;
@@ -155,3 +156,5 @@ while (loop)
         Console.WriteLine("Невернно введен пароль");
     }
 }
+
+Console.WriteLine("Успешная регистрация!");
