@@ -150,3 +150,66 @@ while (true)
 }
 #endregion
 
+//Задача №3 — Login System
+
+//20 минут
+//Сложность: 3/5
+//Реализуй упрощённую систему авторизации.
+
+//Заранее заданные учебные данные:
+//string correctLogin = "admin";
+//string correctPassword = "admin123";
+
+
+//Требования:
+//-Пользователь вводит логин и пароль.
+//- Максимальное количество попыток — 3.
+//- При успешном входе завершить цикл через break.
+//- При ошибке показать количество оставшихся попыток.
+//- После трёх неудачных попыток вывести Account locked.
+//- Не выводить пароль в консоль как часть результата.
+
+//Пример:
+//Login: admin
+//Password: test
+//Invalid credentials.
+//Attempts remaining: 2
+
+//Login: admin
+//Password: admin123
+//Login successful!
+
+//Это исключительно учебная имитация. В настоящем Backend пароли не хранят в открытом виде.
+
+#region Задача №3 — Login System
+string correctLogin = "admin";
+string correctPassword = "admin123";
+int numberOfAttemptsTask3 = 3;
+
+string? inputCorrectLogin;
+string? inputCorrectPassword;
+
+while (numberOfAttemptsTask3 > 0)
+{
+    Console.Write("Login: ");
+    inputCorrectLogin = Console.ReadLine() ?? String.Empty;
+    Console.Write("Password: ");
+    inputCorrectPassword = Console.ReadLine() ?? String.Empty;
+
+    if (correctLogin == inputCorrectLogin && correctPassword == inputCorrectPassword)
+    {
+        Console.WriteLine("Login successful!");
+        break;
+    }
+    else
+    {
+        Console.WriteLine("Invalid credentials.");
+        Console.WriteLine($"Attempts remaining: {--numberOfAttemptsTask3}");
+        if (numberOfAttemptsTask3 == 0)
+        {
+            Console.WriteLine("Account locked!!!");
+        }
+    }
+}
+#endregion
+
