@@ -28,49 +28,49 @@ Total: 675 EUR
 */
 
 #region Задача №1 — Order Discount
-decimal orderAmountTask1 = 0;
-decimal discountPercentTask1 = 0; // Скидка в процентах
+//decimal orderAmountTask1 = 0;
+//decimal discountPercentTask1 = 0; // Скидка в процентах
 
-while (true)
-{
-    Console.Write("Вводите сумму заказа: ");
-    input = Console.ReadLine() ?? String.Empty;
+//while (true)
+//{
+//    Console.Write("Вводите сумму заказа: ");
+//    input = Console.ReadLine();
 
-    if (decimal.TryParse(input, out orderAmountTask1) && orderAmountTask1 > 0)
-    {
-        if (orderAmountTask1 < 100)
-        {
-            discountPercentTask1 = 0m;
+//    if (decimal.TryParse(input, out orderAmountTask1) && orderAmountTask1 > 0)
+//    {
+//        if (orderAmountTask1 < 100)
+//        {
+//            discountPercentTask1 = 0m;
 
-        }
-        else if (orderAmountTask1 < 500m)
-        {
-            discountPercentTask1 = 5m;
-        }
-        else if (orderAmountTask1 < 1000m)
-        {
-            discountPercentTask1 = 10m;
-        }
-        else
-        {
-            discountPercentTask1 = 15m;
-        }
+//        }
+//        else if (orderAmountTask1 < 500m)
+//        {
+//            discountPercentTask1 = 5m;
+//        }
+//        else if (orderAmountTask1 < 1000m)
+//        {
+//            discountPercentTask1 = 10m;
+//        }
+//        else
+//        {
+//            discountPercentTask1 = 15m;
+//        }
 
-        decimal discountAmount = orderAmountTask1 * (discountPercentTask1 / 100);
+//        decimal discountAmount = orderAmountTask1 * (discountPercentTask1 / 100);
 
-        Console.WriteLine($"""
-        Enter order amount: {orderAmountTask1:F2}
+//        Console.WriteLine($"""
+//        Enter order amount: {orderAmountTask1:F2}
 
-        Order amount: {orderAmountTask1:F2} EUR
-        Discount: {discountPercentTask1:F2}%
-        Discount amount: {discountAmount:F2} EUR
-        Total: {(orderAmountTask1 - discountAmount):F2} EUR
-        """);
-        break;
-    }
+//        Order amount: {orderAmountTask1:F2} EUR
+//        Discount: {discountPercentTask1:F2}%
+//        Discount amount: {discountAmount:F2} EUR
+//        Total: {(orderAmountTask1 - discountAmount):F2} EUR
+//        """);
+//        break;
+//    }
 
-    Console.WriteLine("Неверная сумма заказа");
-}
+//    Console.WriteLine("Неверная сумма заказа");
+//}
 #endregion
 
 /*
@@ -94,58 +94,58 @@ while (true)
 */
 
 #region Задача №2 — Order Status
-int statusOrderTask2;
+//int statusOrderTask2;
 
-while (true)
-{
-    Console.Write("Вводите статус заказа: ");
-    input = Console.ReadLine() ?? String.Empty;
+//while (true)
+//{
+//    Console.Write("Вводите статус заказа: ");
+//    input = Console.ReadLine();
 
-    if (int.TryParse(input, out statusOrderTask2))
-    {
-        switch (statusOrderTask2)
-        {
-            case 0:
-                Console.WriteLine("Created");
-                break;
-            case 1:
-                Console.WriteLine("Pending payment");
-                break;
-            case 2:
-                Console.WriteLine("Paid");
-                break;
-            case 3:
-                Console.WriteLine("Shipped");
-                break;
-            case 4:
-                Console.WriteLine("Delivered");
-                break;
-            case 5:
-                Console.WriteLine("Cancelled");
-                break;
-            default:
-                Console.WriteLine("Unknown status");
-                break;
-        }
+//    if (int.TryParse(input, out statusOrderTask2))
+//    {
+//        switch (statusOrderTask2)
+//        {
+//            case 0:
+//                Console.WriteLine("Created");
+//                break;
+//            case 1:
+//                Console.WriteLine("Pending payment");
+//                break;
+//            case 2:
+//                Console.WriteLine("Paid");
+//                break;
+//            case 3:
+//                Console.WriteLine("Shipped");
+//                break;
+//            case 4:
+//                Console.WriteLine("Delivered");
+//                break;
+//            case 5:
+//                Console.WriteLine("Cancelled");
+//                break;
+//            default:
+//                Console.WriteLine("Unknown status");
+//                break;
+//        }
 
-        string statusTask2 = statusOrderTask2 switch
-        {
-            0 => "Created",
-            1 => "Pending payment",
-            2 => "Paid",
-            3 => "Shipped",
-            4 => "Delivered",
-            5 => "Cancelled",
-            _ => "Unknown status"
-        };
+//        string statusTask2 = statusOrderTask2 switch
+//        {
+//            0 => "Created",
+//            1 => "Pending payment",
+//            2 => "Paid",
+//            3 => "Shipped",
+//            4 => "Delivered",
+//            5 => "Cancelled",
+//            _ => "Unknown status"
+//        };
 
-        Console.WriteLine(statusTask2);
+//        Console.WriteLine(statusTask2);
 
-        break;
-    }
+//        break;
+//    }
 
-    Console.WriteLine("Неверный статус заказа.");
-}
+//    Console.WriteLine("Неверный статус заказа.");
+//}
 #endregion
 
 //Задача №3 — Login System
@@ -180,37 +180,37 @@ while (true)
 //Это исключительно учебная имитация. В настоящем Backend пароли не хранят в открытом виде.
 
 #region Задача №3 — Login System
-string correctLogin = "admin";
-string correctPassword = "admin123";
-int remainingAttemptsTask3 = 3;
+//string correctLogin = "admin";
+//string correctPassword = "admin123";
+//int remainingAttemptsTask3 = 3;
 
-string? inputCorrectLogin;
-string? inputCorrectPassword;
+//string? inputCorrectLogin;
+//string? inputCorrectPassword;
 
-while (remainingAttemptsTask3 > 0)
-{
-    Console.Write("Login: ");
-    inputCorrectLogin = Console.ReadLine() ?? String.Empty;
-    Console.Write("Password: ");
-    inputCorrectPassword = Console.ReadLine() ?? String.Empty;
+//while (remainingAttemptsTask3 > 0)
+//{
+//    Console.Write("Login: ");
+//    inputCorrectLogin = Console.ReadLine() ?? String.Empty;
+//    Console.Write("Password: ");
+//    inputCorrectPassword = Console.ReadLine() ?? String.Empty;
 
-    if (correctLogin == inputCorrectLogin && correctPassword == inputCorrectPassword)
-    {
-        Console.WriteLine("Login successful!");
-        break;
-    }
-    else
-    {
-        remainingAttemptsTask3--;
+//    if (correctLogin == inputCorrectLogin && correctPassword == inputCorrectPassword)
+//    {
+//        Console.WriteLine("Login successful!");
+//        break;
+//    }
+//    else
+//    {
+//        remainingAttemptsTask3--;
 
-        Console.WriteLine("Invalid credentials.");
-        Console.WriteLine($"Attempts remaining: {remainingAttemptsTask3}");
-        if (remainingAttemptsTask3 == 0)
-        {
-            Console.WriteLine("Account locked!!!");
-        }
-    }
-}
+//        Console.WriteLine("Invalid credentials.");
+//        Console.WriteLine($"Attempts remaining: {remainingAttemptsTask3}");
+//        if (remainingAttemptsTask3 == 0)
+//        {
+//            Console.WriteLine("Account locked!!!");
+//        }
+//    }
+//}
 #endregion
 
 //Задача №4 — Banking System
@@ -270,10 +270,16 @@ do
 
 
     Console.Write("Выберите операцию: ");
-    input = Console.ReadLine() ?? String.Empty;
+    input = Console.ReadLine();
     Console.WriteLine("");
 
-    if (String.IsNullOrWhiteSpace(input) || !int.TryParse(input, out selectedOperationTask4))
+    if (input == null)
+    {
+        Console.WriteLine("Входной поток завершён");
+        break;
+    }
+
+    if (!int.TryParse(input, out selectedOperationTask4))
     {
         Console.WriteLine("Неверная команда!!!");
         continue;
@@ -292,8 +298,15 @@ do
             while (true)
             {
                 Console.Write("Сумма пополнения баланса (если хотите выйти введите Exit): ");
-                input = Console.ReadLine() ?? String.Empty;
-                if (!String.IsNullOrWhiteSpace(input) && decimal.TryParse(input, out decimal depositAmount) && depositAmount > 0)
+                input = Console.ReadLine();
+
+                if (input == null)
+                {
+                    isRunning = false;
+                    break;
+                }
+
+                if (decimal.TryParse(input, out decimal depositAmount) && depositAmount > 0)
                 {
                     balanceTask4 += depositAmount;
                     Console.WriteLine($"Текущий баланс: {balanceTask4}");
@@ -316,8 +329,15 @@ do
                 while (true)
                 {
                     Console.Write("Сумма для снятия (если хотите выйти введите Exit): ");
-                    input = Console.ReadLine() ?? String.Empty;
-                    if (!String.IsNullOrWhiteSpace(input) && decimal.TryParse(input, out decimal withdrawAmount) && withdrawAmount > 0 && withdrawAmount <= balanceTask4)
+                    input = Console.ReadLine();
+
+                    if (input == null)
+                    {
+                        isRunning = false;
+                        break;
+                    }
+
+                    if (decimal.TryParse(input, out decimal withdrawAmount) && withdrawAmount > 0 && withdrawAmount <= balanceTask4)
                     {
                         balanceTask4 -= withdrawAmount;
                         Console.WriteLine($"Текущий баланс: {balanceTask4}");
