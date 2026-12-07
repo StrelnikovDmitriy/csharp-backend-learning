@@ -213,3 +213,131 @@ while (numberOfAttemptsTask3 > 0)
 }
 #endregion
 
+//Задача №4 — Banking System
+
+//30 минут
+//Сложность: 4/5
+//Создай консольное банковское приложение.
+
+//Начальный баланс:
+//decimal balance = 1000m;
+
+
+//Пользователю постоянно отображается меню:
+//=== Banking System ===
+
+//1.Check balance
+//2. Deposit money
+//3. Withdraw money
+//0. Exit
+
+//Select operation:
+
+
+//Команда Действие
+//1	Показать текущий баланс
+//2	Пополнить баланс
+//3	Снять деньги
+//0	Завершить программу
+
+//Обязательные требования:
+//-Использовать цикл while или do while.
+//- Использовать switch.
+//- Использовать decimal для денежных операций.
+//- Запретить пополнение и снятие отрицательных и нулевых сумм.
+//- Запретить снятие суммы больше текущего баланса.
+//- Обработать некорректный ввод.
+//- После каждой операции снова показывать меню.
+//- При выборе 0 завершить программу.
+
+#region Задача №4 — Banking System
+decimal balanceTask4 = 1000m;
+
+int selectedOperationTask4;
+bool isRunning = true;
+
+do
+{
+    Console.WriteLine("""
+    === Banking System ===
+
+    1. Показать текущий баланс
+    2. Пополнить баланс
+    3. Снять деньги
+    0. Завершить программу
+    """);
+    Console.WriteLine("");
+
+
+    Console.Write("Выберите операцию: ");
+    input = Console.ReadLine() ?? String.Empty;
+    Console.WriteLine("");
+
+    if (!int.TryParse(input, out selectedOperationTask4))
+    {
+        Console.WriteLine("Неверная команда!!!");
+        continue;
+    }
+    switch (selectedOperationTask4)
+    {
+        case 0:
+            isRunning = false;
+            Console.WriteLine("Программа завершина");
+            break;
+        case 1:
+            Console.WriteLine($"Текущий баланс: {balanceTask4}");
+            Console.WriteLine("");
+            break;
+        case 2:
+            while (true)
+            {
+                Console.Write("Сумма пополнения баланса: ");
+                input = Console.ReadLine() ?? String.Empty;
+                if (decimal.TryParse(input, out decimal depositAmount) && depositAmount > 0)
+                {
+                    balanceTask4 += depositAmount;
+                    Console.WriteLine($"Текущий баланс: {balanceTask4}");
+                    Console.WriteLine("");
+                    break;
+                }
+
+                Console.WriteLine("Неверная сумма пополнения баланса!!!");
+                Console.WriteLine("");
+            }
+            break;
+        case 3:
+            if (balanceTask4 > 0)
+            {
+                while (true)
+                {
+                    Console.Write("Сумма для снятия (если хотите выйти введите Exit): ");
+                    input = Console.ReadLine() ?? String.Empty;
+                    if (decimal.TryParse(input, out decimal withdrawAmount) && withdrawAmount > 0 && withdrawAmount <= balanceTask4)
+                    {
+                        balanceTask4 -= withdrawAmount;
+                        Console.WriteLine($"Текущий баланс: {balanceTask4}");
+                        Console.WriteLine("");
+                        break;
+                    }else if (input.ToLower() == "exit")
+                    {
+                        Console.WriteLine("Вы в главном меню");
+                        break;
+                    }
+
+                    Console.WriteLine("Неверная сумма для сняти!!!");
+                    Console.WriteLine("");
+                }
+            }
+            else
+            {
+                Console.WriteLine("На балансе нет денег!!!");
+                Console.WriteLine("");
+            }
+            break;
+        default:
+            Console.WriteLine("Неверная команда");
+            break;
+
+    }
+} while (isRunning);
+#endregion
