@@ -74,3 +74,79 @@ while (true)
     Console.WriteLine("Неверная сумма заказа");
 }
 #endregion
+
+/*
+Задача №2 — Order Status
+
+10 минут
+Сложность: 2/5
+Напиши программу, которая принимает числовой статус заказа и выводит его описание.
+
+Код	Статус
+0	Created
+1	Pending payment
+2	Paid
+3	Shipped
+4	Delivered
+5	Cancelled
+
+Если пользователь ввёл неизвестный код, вывести Unknown status. Некорректный числовой ввод обработать через TryParse.
+
+Реализуй два варианта: обычный switch и современный switch expression.
+*/
+
+#region Задача №2 — Order Status
+int statusOrderTask2;
+
+while (true)
+{
+    Console.Write("Вводите статус заказа: ");
+    input = Console.ReadLine() ?? String.Empty;
+
+    if (int.TryParse(input, out statusOrderTask2))
+    {
+        switch (statusOrderTask2)
+        {
+            case 0:
+                Console.WriteLine("Created");
+                break;
+            case 1:
+                Console.WriteLine("Pending payment");
+                break;
+            case 2:
+                Console.WriteLine("Paid");
+                break;
+            case 3:
+                Console.WriteLine("Shipped");
+                break;
+            case 4:
+                Console.WriteLine("Delivered");
+                break;
+            case 5:
+                Console.WriteLine("Cancelled");
+                break;
+            default:
+                Console.WriteLine("Unknown status");
+                break;
+        }
+
+        string statusTask2 = statusOrderTask2 switch
+        {
+            0 => "Created",
+            1 => "Pending payment",
+            2 => "Paid",
+            3 => "Shipped",
+            4 => "Delivered",
+            5 => "Cancelled",
+            _ => "Unknown status"
+        };
+
+        Console.WriteLine(statusTask2);
+
+        break;
+    }
+
+    Console.WriteLine("Неверный статус заказа.");
+}
+#endregion
+
