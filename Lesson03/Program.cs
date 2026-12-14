@@ -56,6 +56,7 @@ Console.WriteLine($"""
     """);
 #endregion
 
+#region Задача 2 — Shopping List (List)
 /*
 Задача 2 — Shopping List (List)
 List<string> products = [];
@@ -77,7 +78,6 @@ List<string> products = [];
 Не путай порядковый номер и индекс.
  */
 
-#region Задача 2 — Shopping List (List)
 //List<string> products = [];
 //int selectedOperation;
 //bool isRunning = true;
@@ -276,6 +276,7 @@ List<string> products = [];
 #endregion
 
 
+#region Задача 3 — Unique Users (HashSet)
 /*
 Задача 3 — Unique Users (HashSet)
 string[] emails =
@@ -299,36 +300,298 @@ Duplicate: john@mail.com
 дубликаты: 2
  */
 
-#region Задача 3 — Unique Users (HashSet)
-string[] emails =
-[
-    "alex@mail.com", "john@mail.com", "alex@mail.com",
-    "mike@mail.com", "john@mail.com", "anna@mail.com"
-];
- 
-HashSet<string> uniqueEmails = [];
-int duplicatesCount = 0;
+//string[] emails =
+//[
+//    "alex@mail.com", "john@mail.com", "alex@mail.com",
+//    "mike@mail.com", "john@mail.com", "anna@mail.com"
+//];
 
-foreach (var email in emails)
+//HashSet<string> uniqueEmails = [];
+//int duplicatesCount = 0;
+
+//foreach (var email in emails)
+//{
+
+//    if (uniqueEmails.Add(email))
+//    {
+
+//    }
+//    else
+//    {
+//        duplicatesCount++;
+//        Console.WriteLine($"Дубликат: {email}");
+//    }
+//}
+
+//Console.WriteLine();
+
+//Console.WriteLine($"""
+//    Всего писем: {emails.Length}
+//    Уникальные письма: {uniqueEmails.Count}
+//    Дубликаты: {duplicatesCount}
+//    """);
+
+#endregion
+
+/*
+Задача 4 — Task Manager
+Первая консольная версия будущего TaskFlow. Пока без собственных классов:
+
+Dictionary<int, string> tasks = [];
+HashSet<int> completedTasks = [];
+int nextId = 1;
+
+В словаре храни ID и название задачи, в множестве — ID завершённых задач.
+
+=== Task Manager ===
+1. Add task
+2. Show all tasks
+3. Find task by ID
+4. Complete task
+5. Delete task
+6. Show statistics
+0. Exit
+
+Требования:
+1. Каждая новая задача получает уникальный числовой ID; удалённые ID не переиспользуются.
+2. Название не может быть пустым или пробельным.
+3. Выводи все задачи с ID, названием и статусом Completed / Pending.
+4. Поиск по ID реализуй через TryGetValue.
+5. Нельзя завершить несуществующую задачу или повторно завершить уже выполненную; выводи понятные сообщения.
+6. При удалении задачи её ID также удаляется из completedTasks.
+7. Статистика: Total tasks, Completed, Pending. Подумай, нужны ли дополнительные циклы.
+8. Некорректный ввод не должен приводить к исключениям. EOF должен корректно завершать программу.
+Пример состояния: tasks содержит 1 → Learn C#, 2 → Learn SQL, 3 → Create REST API. completedTasks содержит 1. Статистика: Total tasks: 3, Completed: 1, Pending: 2.
+
+Операции соответствуют CRUD: Create — POST /tasks, Read — GET /tasks/1, Update — PATCH /tasks/1, Delete — DELETE /tasks/1. Пока работаем только в памяти.
+ */
+
+#region Задача 4 — Task Manager
+Dictionary<int, string> tasks = [];
+HashSet<int> completedTasks = [];
+
+int nextId = 1;
+
+int selectedOperation;
+bool isRunning = true;
+
+do
 {
+    Console.WriteLine();
+    Console.WriteLine("""
+        === Диспетчер задач ===
+        1. Добавить задачу
+        2. Показать все задачи
+        3. Найти задачу по ID
+        4. Выполнить задание
+        5. Удалить задание
+        6. Показать статистику
+        0. Выход
+        """);
+    Console.WriteLine();
+    Console.Write("Выберите действие: ");
+    input = Console.ReadLine();
+    Console.WriteLine();
 
-    if (uniqueEmails.Add(email))
+
+    if (input == null)
     {
-
+        break;
     }
-    else
+
+    if (!int.TryParse(input, out selectedOperation))
     {
-        duplicatesCount++;
-        Console.WriteLine($"Дубликат: {email}");
+        Console.WriteLine("Выберите команду от 0 до 6!!!");
+        Console.WriteLine();
+        continue;
     }
-}
 
-Console.WriteLine();
+    switch (selectedOperation)
+    {
+        case 0:
+            Console.WriteLine("Программа завершина.");
+            isRunning = false;
+            break;
+        case 1:
+            Console.WriteLine("Добавление задачи.");
+            Console.Write("Выберите наименование задачи (если хотите выйти введите Exit): ");
+            input = Console.ReadLine();
+            Console.WriteLine();
 
-Console.WriteLine($"""
-    Всего писем: {emails.Length}
-    Уникальные письма: {uniqueEmails.Count}
-    Дубликаты: {duplicatesCount}
-    """);
+
+            if (input == null)
+            {
+                isRunning = false;
+                break;
+            }
+
+            if (String.IsNullOrWhiteSpace(input))
+            {
+                Console.WriteLine("Пустое наименование задачи.");
+                break;
+            }
+
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
+
+            tasks.Add(nextId, input);
+            nextId++;
+
+            break;
+        case 2:
+            Console.WriteLine("Показать все задачи.");
+
+            if (tasks.Count == 0)
+            {
+                Console.WriteLine("Список задач пуст.");
+                break;
+            }
+
+            foreach (var task in tasks)
+            {
+                string statusTask = completedTasks.Contains(task.Key) ? "Выполнен" : "В работе";
+                Console.WriteLine($"{task.Key}: {task.Value} [{statusTask.ToLower()}]");
+            }
+            break;
+        case 3:
+            Console.WriteLine("Найти задачу по ID.");
+            Console.Write("Введите ID задачи (если хотите выйти введите Exit): ");
+            input = Console.ReadLine();
+            Console.WriteLine();
+
+            if (input == null)
+            {
+                isRunning = false;
+                break;
+            }
+
+            if (String.IsNullOrWhiteSpace(input))
+            {
+                break;
+            }
+
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
+
+            if (int.TryParse(input, out int numberID))
+            {
+                if (tasks.TryGetValue(numberID, out string? task))
+                {
+                    Console.WriteLine(task);
+                }
+                else
+                {
+                    Console.WriteLine("Задача не найдена");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Неверный формат ID");
+            }
+            break;
+        case 4:
+            Console.WriteLine("Выполнить задание.");
+            Console.Write("Введите номер задачи которую нужно отметить выполненой (если хотите выйти введите Exit): ");
+            input = Console.ReadLine();
+            Console.WriteLine();
+
+            if (input == null)
+            {
+                isRunning = false;
+                break;
+            }
+
+            if (String.IsNullOrWhiteSpace(input))
+            {
+                break;
+            }
+
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
+
+            if (int.TryParse(input, out int numberIDStatus))
+            {
+                if (!tasks.ContainsKey(numberIDStatus))
+                {
+                    Console.WriteLine($"Задача с номером {numberIDStatus} не найдена");
+                    break;
+                }
+                if (completedTasks.Add(numberIDStatus))
+                {
+                    Console.WriteLine($"Задача с номером {numberIDStatus} отмечена выполенной");
+                }
+                else
+                {
+                    Console.WriteLine($"Задача с номером {numberIDStatus} была ранее отмечена выполенной");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Неверный формат ID");
+            }
+            break;
+        case 5:
+            Console.WriteLine("Удаление задачи.");
+            Console.Write("Введите ID задачи (если хотите выйти введите Exit): ");
+            input = Console.ReadLine();
+            Console.WriteLine();
+
+
+            if (input == null)
+            {
+                isRunning = false;
+                break;
+            }
+
+            if (String.IsNullOrWhiteSpace(input))
+            {
+                break;
+            }
+
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
+
+            if (int.TryParse(input, out int numberIDRemove))
+            {
+                if (tasks.Remove(numberIDRemove))
+                {
+                    completedTasks.Remove(numberIDRemove);
+                    Console.WriteLine($"Задачи с номером {numberIDRemove} была удалена.");
+                }
+                else
+                {
+                    Console.WriteLine($"Задачи с номером {numberIDRemove} несуществует.");
+                }
+            }
+            else
+            {
+                Console.WriteLine("Неверный формат ID");
+            }
+            break;
+        case 6:
+            Console.WriteLine($"""
+                === Статистика ===
+                Всего задач: {tasks.Count}
+                Выполненных: {completedTasks.Count}
+                В работе: {tasks.Count - completedTasks.Count}
+                """);
+            break;
+        default:
+            Console.WriteLine("Выберите команду от 0 до 6!!!");
+            Console.WriteLine();
+            break;
+    }
+
+
+
+} while (isRunning);
 
 #endregion
