@@ -78,201 +78,191 @@ List<string> products = [];
 Не путай порядковый номер и индекс.
  */
 
-//List<string> products = [];
-//int selectedOperation;
-//bool isRunning = true;
+List<string> products = [];
+int selectedOperation;
+bool isRunning = true;
 
-//do
-//{
-//    Console.WriteLine();
+do
+{
+    Console.WriteLine();
 
-//    Console.WriteLine("""
-//        1. Добавить продукт
-//        2. Удалить продукт
-//        3. Показать продукты
-//        4. Поиск продуктов
-//        0. Выход
-//        """);
+    Console.WriteLine("""
+        1. Добавить продукт
+        2. Удалить продукт
+        3. Показать продукты
+        4. Поиск продуктов
+        0. Выход
+        """);
 
-//    Console.Write("Выберите действие: ");
-//    input = Console.ReadLine();
-//    Console.WriteLine();
-
-
-//    if (input == null)
-//    {
-//        break;
-//    }
-
-//    if (!int.TryParse(input, out selectedOperation))
-//    {
-//        Console.WriteLine("Выберите команду от 0 до 4!!!");
-//        Console.WriteLine();
-//        continue;
-//    }
-
-//    switch (selectedOperation)
-//    {
-//        case 0:
-//            Console.WriteLine("Программа завершена");
-//            isRunning = false;
-//            break;
-//        case 1:
-//            Console.WriteLine("Операция добавить продукт:");
-//            Console.Write("Введите наименомание продукта (если хотите выйти введите Exit):");
-//            input = Console.ReadLine();
-//            if (input == null)
-//            {
-//                isRunning = false;
-//                break;
-//            }
-
-//            if (String.IsNullOrWhiteSpace(input))
-//            {
-//                Console.Write("Неверное наименомание продукта:");
-//                break;
-//            }
-
-//            if (input.ToLower() == "exit")
-//            {
-//                break;
-//            }
-
-//            products.Add(input);
-
-//            break;
-//        case 2:
-//            Console.WriteLine("Операция удаления продукта.");
-
-//            if (products.Count == 0)
-//            {
-//                Console.WriteLine("Список пустой.");
-//                break;
-//            }
-
-//            Console.Write("Введите наименомание продукта (если хотите выйти введите Exit):");
-//            input = Console.ReadLine();
-//            if (input == null)
-//            {
-//                isRunning = false;
-//                break;
-//            }
-
-//            if (String.IsNullOrWhiteSpace(input))
-//            {
-//                Console.Write("Неверное наименомание продукта:");
-//                break;
-//            }
-
-//            if (input.ToLower() == "exit")
-//            {
-//                break;
-//            }
-
-//            if (products.Contains(input, StringComparer.OrdinalIgnoreCase))
-//            {
-//                for (int i = 0; i < products.Count; i++)
-//                {
-//                    if (products[i].ToLower() == input.ToLower())
-//                    {
-//                        products.RemoveAt(i);
-//                        break;
-
-//                    }
-//                }
-
-//                Console.WriteLine($"Продукт с наименованием {input} удален.");
-//                Console.WriteLine();
-//                if (products.Count == 0)
-//                {
-//                    Console.WriteLine("Был удален последний продукт. Список пуст.");
-//                    break;
-//                }
-//                Console.WriteLine("Список продуктов:");
-//                for (int i = 0; i < products.Count; i++)
-//                {
-//                    Console.WriteLine($"{i + 1}. {products[i]}");
-//                }
-
-//            }
-//            else
-//            {
-//                Console.WriteLine($"Продукт с наименованием {input} не найден.");
-//                Console.WriteLine();
-//            }
+    Console.Write("Выберите действие: ");
+    input = Console.ReadLine();
+    Console.WriteLine();
 
 
-//            break;
-//        case 3:
-//            Console.WriteLine("Список продуктов.");
+    if (input == null)
+    {
+        break;
+    }
 
-//            if (products.Count == 0)
-//            {
-//                Console.WriteLine("Список пустой.");
-//                Console.WriteLine($"Всего продуктов {products.Count}");
+    if (!int.TryParse(input, out selectedOperation))
+    {
+        Console.WriteLine("Выберите команду от 0 до 4!!!");
+        Console.WriteLine();
+        continue;
+    }
 
-//                break;
-//            }
+    switch (selectedOperation)
+    {
+        case 0:
+            Console.WriteLine("Программа завершена");
+            isRunning = false;
+            break;
+        case 1:
+            Console.WriteLine("Операция добавить продукт:");
+            Console.Write("Введите наименомание продукта (если хотите выйти введите Exit):");
+            input = Console.ReadLine();
+            if (input == null)
+            {
+                isRunning = false;
+                break;
+            }
 
-//            for (int i = 0; i < products.Count; i++)
-//            {
-//                Console.WriteLine($"{i + 1}. {products[i]}");
-//            }
+            if (String.IsNullOrWhiteSpace(input))
+            {
+                Console.Write("Неверное наименомание продукта:");
+                break;
+            }
 
-//            Console.WriteLine();
-//            Console.WriteLine($"Всего продуктов {products.Count}");
-//            break;
-//        case 4:
-//            Console.WriteLine("Операция поиска продукта.");
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
 
-//            if (products.Count == 0)
-//            {
-//                Console.WriteLine("Список пустой.");
-//                break;
+            products.Add(input);
 
-//            }
+            break;
+        case 2:
+            Console.WriteLine("Операция удаления продукта.");
 
-//            Console.Write("Введите наименомание продукта (если хотите выйти введите Exit):");
-//            input = Console.ReadLine();
-//            if (input == null)
-//            {
-//                isRunning = false;
-//                break;
-//            }
+            if (products.Count == 0)
+            {
+                Console.WriteLine("Список пустой.");
+                break;
+            }
 
-//            if (String.IsNullOrWhiteSpace(input))
-//            {
-//                Console.Write("Неверное наименомание продукта:");
-//                break;
-//            }
+            Console.Write("Введите наименомание продукта (если хотите выйти введите Exit):");
+            input = Console.ReadLine();
+            if (input == null)
+            {
+                isRunning = false;
+                break;
+            }
 
-//            if (input.ToLower() == "exit")
-//            {
-//                break;
-//            }
+            if (String.IsNullOrWhiteSpace(input))
+            {
+                Console.Write("Неверное наименомание продукта:");
+                break;
+            }
 
-//            if (products.Contains(input, StringComparer.OrdinalIgnoreCase))
-//            {
-//                Console.WriteLine($"Продукт с наименованием {input} есть в списке.");
-//                Console.WriteLine();
-//                Console.WriteLine("Список продуктов:");
-//                for (int i = 0; i < products.Count; i++)
-//                {
-//                    Console.WriteLine($"{i + 1}. {products[i]}");
-//                }
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
 
-//            }
-//            else
-//            {
-//                Console.WriteLine($"Продукт с наименованием {input} не найден.");
-//                Console.WriteLine();
-//            }
-//            break;
-//        default:
-//            Console.WriteLine("Выберите команду от 0 до 4!!!");
-//            break;
-//    }
-//} while (isRunning);
+            if (products.Remove(input))
+            {
+                Console.WriteLine($"Продукт с наименованием {input} удален.");
+                Console.WriteLine();
+                if (products.Count == 0)
+                {
+                    Console.WriteLine("Был удален последний продукт. Список пуст.");
+                    break;
+                }
+                Console.WriteLine("Список продуктов:");
+                for (int i = 0; i < products.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {products[i]}");
+                }
+
+            }
+            else
+            {
+                Console.WriteLine($"Продукт с наименованием {input} не найден.");
+                Console.WriteLine();
+            }
+
+
+            break;
+        case 3:
+            Console.WriteLine("Список продуктов.");
+
+            if (products.Count == 0)
+            {
+                Console.WriteLine("Список пустой.");
+                Console.WriteLine($"Всего продуктов {products.Count}");
+
+                break;
+            }
+
+            for (int i = 0; i < products.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {products[i]}");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine($"Всего продуктов {products.Count}");
+            break;
+        case 4:
+            Console.WriteLine("Операция поиска продукта.");
+
+            if (products.Count == 0)
+            {
+                Console.WriteLine("Список пустой.");
+                break;
+
+            }
+
+            Console.Write("Введите наименомание продукта (если хотите выйти введите Exit):");
+            input = Console.ReadLine();
+            if (input == null)
+            {
+                isRunning = false;
+                break;
+            }
+
+            if (String.IsNullOrWhiteSpace(input))
+            {
+                Console.Write("Неверное наименомание продукта:");
+                break;
+            }
+
+            if (input.ToLower() == "exit")
+            {
+                break;
+            }
+
+            if (products.Contains(input, StringComparer.OrdinalIgnoreCase))
+            {
+                Console.WriteLine($"Продукт с наименованием {input} есть в списке.");
+                Console.WriteLine();
+                Console.WriteLine("Список продуктов:");
+                for (int i = 0; i < products.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {products[i]}");
+                }
+
+            }
+            else
+            {
+                Console.WriteLine($"Продукт с наименованием {input} не найден.");
+                Console.WriteLine();
+            }
+            break;
+        default:
+            Console.WriteLine("Выберите команду от 0 до 4!!!");
+            break;
+    }
+} while (isRunning);
 #endregion
 
 
@@ -300,36 +290,32 @@ Duplicate: john@mail.com
 дубликаты: 2
  */
 
-//string[] emails =
-//[
-//    "alex@mail.com", "john@mail.com", "alex@mail.com",
-//    "mike@mail.com", "john@mail.com", "anna@mail.com"
-//];
+string[] emails =
+[
+    "alex@mail.com", "john@mail.com", "alex@mail.com",
+    "mike@mail.com", "john@mail.com", "anna@mail.com"
+];
 
-//HashSet<string> uniqueEmails = [];
-//int duplicatesCount = 0;
+HashSet<string> uniqueEmails = [];
+int duplicatesCount = 0;
 
-//foreach (var email in emails)
-//{
+foreach (var email in emails)
+{
 
-//    if (uniqueEmails.Add(email))
-//    {
+    if (!uniqueEmails.Add(email))
+    {
+        duplicatesCount++;
+        Console.WriteLine($"Дубликат: {email}");
+    }
+}
 
-//    }
-//    else
-//    {
-//        duplicatesCount++;
-//        Console.WriteLine($"Дубликат: {email}");
-//    }
-//}
+Console.WriteLine();
 
-//Console.WriteLine();
-
-//Console.WriteLine($"""
-//    Всего писем: {emails.Length}
-//    Уникальные письма: {uniqueEmails.Count}
-//    Дубликаты: {duplicatesCount}
-//    """);
+Console.WriteLine($"""
+    Всего писем: {emails.Length}
+    Уникальные письма: {uniqueEmails.Count}
+    Дубликаты: {duplicatesCount}
+    """);
 
 #endregion
 
@@ -371,9 +357,6 @@ Dictionary<int, string> tasks = [];
 HashSet<int> completedTasks = [];
 
 int nextId = 1;
-
-int selectedOperation;
-bool isRunning = true;
 
 do
 {
