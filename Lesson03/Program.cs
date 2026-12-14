@@ -241,7 +241,7 @@ do
                 break;
             }
 
-            if (products.Contains(input, StringComparer.OrdinalIgnoreCase))
+            if (products.Contains(input))
             {
                 Console.WriteLine($"Продукт с наименованием {input} есть в списке.");
                 Console.WriteLine();
@@ -355,6 +355,7 @@ int nextId = 1;
 #region Задача 4 — Task Manager
 Dictionary<int, string> tasks = [];
 HashSet<int> completedTasks = [];
+isRunning = true;
 
 int nextId = 1;
 
