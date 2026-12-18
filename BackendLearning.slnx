@@ -2,4 +2,5 @@
   <Project Path="Lesson01/Lesson01.csproj" />
   <Project Path="Lesson02/Lesson02.csproj" />
   <Project Path="Lesson03/Lesson03.csproj" />
+  <Project Path="Lesson04/Lesson04.csproj" Id="1e6c1abf-7b0e-465a-bac5-cc9d39aefa42" />
 </Solution>
