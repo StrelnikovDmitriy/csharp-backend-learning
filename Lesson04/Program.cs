@@ -181,38 +181,35 @@ static void RunBalanceManager()
 
 /// <summary>Метод для ввода суммы</summary>
 /// <param name="amount">Сумма переданная по ссылке</param>
-static bool EnteryAmount(ref decimal amount)
+static bool EnteryAmount(ref decimal amount, ref bool isRunning)
 {
-    do
+
+    Console.WriteLine();
+    Console.Write("Введите число:");
+    var input = Console.ReadLine();
+
+    if (input == null)
     {
-        Console.WriteLine();
-        Console.Write("Введите число:");
-        var input = Console.ReadLine();
-
-        if (input == null)
-        {
-            Console.WriteLine("Входной поток завершён.");
-            return false;
-        }
-
-        if (decimal.TryParse(input, out amount) && amount > 0)
-        {
-            Console.WriteLine(amount);
-            return true;
-        }
-        else if (amount < 0)
-        {
-            Console.WriteLine("Число должно быть больше 0");
-            return false;
-        }
-        else
-        {
-            Console.WriteLine("Введите число");
-            return false;
-        }
+        Console.WriteLine("Входной поток завершён.");
+        isRunning = false;
+        return false;
     }
-    while (true);
 
+    if (decimal.TryParse(input, out amount) && amount > 0)
+    {
+        Console.WriteLine(amount);
+        return true;
+    }
+    else if (amount < 0)
+    {
+        Console.WriteLine("Число должно быть больше 0");
+        return false;
+    }
+    else
+    {
+        Console.WriteLine("Введите число");
+        return false;
+    }
 }
 
 static void ShowMenu()
@@ -253,19 +250,26 @@ static void BalanceManager(ref decimal balance, ref decimal amount)
                     isRunning = false;
                     break;
                 case 1:
-                    if (!EnteryAmount(ref amount))
+                    if (!EnteryAmount(ref amount, ref isRunning))
                     {
                         break;
                     }
-                    Deposit(ref balance, amount);
-                    Console.WriteLine($"""
+                    if(Deposit(ref balance, amount))
+                    {
+                        Console.WriteLine($"""
                         Пополнение: 
                             Сумма: {amount}
                             Баланс: {balance}
                         """);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Неверная сумма пополнения");
+                    }
+                    
                     break;
                 case 2:
-                    if (!EnteryAmount(ref amount))
+                    if (!EnteryAmount(ref amount, ref isRunning))
                     {
                         break;
                     }
@@ -279,7 +283,7 @@ static void BalanceManager(ref decimal balance, ref decimal amount)
                     }
                     else
                     {
-                        Console.WriteLine("Сумма списания не должна привышать баланас");
+                        Console.WriteLine("Неверная сумма списания");
                     }
 
                     break;
@@ -293,14 +297,20 @@ static void BalanceManager(ref decimal balance, ref decimal amount)
     } while (isRunning);
 }
 
-static void Deposit(ref decimal balance, decimal amount)
+static bool Deposit(ref decimal balance, decimal amount)
 {
+    if (amount <= 0)
+    {
+        return false;
+    }
     balance += amount;
+
+    return true;
 }
 
 static bool TryWithdraw(ref decimal balance, decimal amount)
 {
-    if (amount > balance)
+    if (amount > balance || amount <= 0)
     {
         return false;
     }
@@ -345,13 +355,13 @@ static void RunUserSearch()
         { 2, "John" },
         { 3, "Mike" }
     };
-    string name = "";
+    string? name = "";
 
     Console.WriteLine($"2 {TryFindUser(users, 2, out name)} {name}");
     Console.WriteLine($"999 {TryFindUser(users, 999, out name)} {name}");
 }
 
-static bool TryFindUser(Dictionary<int, string> users, int id, out string name)
+static bool TryFindUser(Dictionary<int, string> users, int id, out string? name)
 {
     return users.TryGetValue(id, out name);
 }
@@ -373,7 +383,7 @@ static void RunTaskManager()
 {
     Dictionary<int, string> tasks = [];
     HashSet<int> completedTasks = [];
-    List<string> errorCompleteTask = [];
+    string errorCompleteTask = "";
     bool isRunning = true;
     string? input;
     int selectedOperation;
@@ -410,7 +420,7 @@ static void RunTaskManager()
                 isRunning = false;
                 break;
             case 1:
-                if(!ReadUserInput(out input, ref isRunning, "Добавление задачи.", "Введите наименование задачи"))
+                if (!ReadUserInput(out input, ref isRunning, "Добавление задачи.", "Введите наименование задачи"))
                 {
                     break;
                 }
@@ -427,7 +437,7 @@ static void RunTaskManager()
             case 3:
                 string titleTask = "";
 
-                if(!ReadUserInput(out input, ref isRunning, "Найти задачу по ID.", "Введите ID задачи"))
+                if (!ReadUserInput(out input, ref isRunning, "Найти задачу по ID.", "Введите ID задачи"))
                 {
                     break;
                 }
@@ -449,7 +459,7 @@ static void RunTaskManager()
 
                 break;
             case 4:
-                if(!ReadUserInput(out input, ref isRunning, "Выполнить задание.", "Введите ID задачи которую нужно отметить выполненой"))
+                if (!ReadUserInput(out input, ref isRunning, "Выполнить задание.", "Введите ID задачи которую нужно отметить выполненой"))
                 {
                     break;
                 }
@@ -460,7 +470,7 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (CompleteTask(tasks, completedTasks, input, taskId, errorCompleteTask))
+                if (CompleteTask(tasks, completedTasks, taskId, ref errorCompleteTask))
                 {
                     Console.WriteLine($"Задача с номером {taskId} отмечена выполенной");
                 }
@@ -474,7 +484,7 @@ static void RunTaskManager()
 
                 break;
             case 5:
-                if(!ReadUserInput(out input, ref isRunning, "Удаление задачи.", "Введите ID задачи"))
+                if (!ReadUserInput(out input, ref isRunning, "Удаление задачи.", "Введите ID задачи"))
                 {
                     break;
                 }
@@ -485,7 +495,7 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (DeleteTask(tasks, completedTasks, input, taskId))
+                if (DeleteTask(tasks, completedTasks, taskId))
                 {
                     Console.WriteLine($"Задачи с номером {taskId} была удалена.");
                 }
@@ -589,13 +599,13 @@ static bool TryFindTask(Dictionary<int, string> tasks, int taskId, ref string ti
 }
 
 /// <summary>Метод для отметки выполнения задачи</summary>
-static bool CompleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, string input, int taskId, List<string> errorCompleteTask)
+static bool CompleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, int taskId, ref string errorCompleteTask)
 {
-    errorCompleteTask.Clear();
+    errorCompleteTask = "";
 
     if (!tasks.ContainsKey(taskId))
     {
-        errorCompleteTask.Add($"Задача с номером {taskId} не найдена");
+        errorCompleteTask = $"Задача с номером {taskId} не найдена";
         return false;
     }
     if (completedTasks.Add(taskId))
@@ -604,14 +614,14 @@ static bool CompleteTask(Dictionary<int, string> tasks, HashSet<int> completedTa
     }
     else
     {
-        errorCompleteTask.Add($"Задача с номером {taskId} была ранее отмечена выполенной");
+        errorCompleteTask = $"Задача с номером {taskId} была ранее отмечена выполенной";
         return false;
     }
 
 }
 
 ///<summary>Метод удаления задачи</summary>
-static bool DeleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, string input, int taskId)
+static bool DeleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, int taskId)
 {
 
     if (tasks.Remove(taskId))
