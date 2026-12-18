@@ -22,9 +22,6 @@ Multiply	100
 Divide	4
 В этом упражнении используй ненулевой делитель. Обработку деления на ноль разберём отдельно.*/
 
-using System.Globalization;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-
 static decimal Add(decimal a, decimal b) { return a + b; }
 static decimal Subtract(decimal a, decimal b) { return a - b; }
 static decimal Multiply(decimal a, decimal b) { return a * b; }
@@ -61,51 +58,28 @@ static bool IsValidAge(int age)
 
 static bool IsValidName(string? name)
 {
-    if (name == null)
-    {
-        return false;
-    }
-
     if (String.IsNullOrWhiteSpace(name))
     {
         return false;
     }
 
-    if (name.Length >= 2)
-    {
-        return true;
-    }
-
-    return false;
+    return name.Length >= 2;
 }
 
 static bool IsValidEmail(string? email)
 {
-    if (email == null)
-    {
-        return false;
-    }
 
     if (String.IsNullOrWhiteSpace(email))
     {
         return false;
     }
 
-    if (email.Contains('@'))
-    {
-        return true;
-    }
-
-    return false;
+    return email.Contains('@');
 }
 
 static bool IsValidAge(int age)
 {
-    if (age >= 18 && age <= 100)
-    {
-        return true;
-    }
-    return false;
+    return age >= 18 && age <= 100;
 }
 
 static void RunUserValidator()
@@ -207,7 +181,7 @@ static void RunBalanceManager()
 
 /// <summary>Метод для ввода суммы</summary>
 /// <param name="amount">Сумма переданная по ссылке</param>
-static decimal EnteryAmount(ref decimal amount)
+static bool EnteryAmount(ref decimal amount)
 {
     do
     {
@@ -218,21 +192,23 @@ static decimal EnteryAmount(ref decimal amount)
         if (input == null)
         {
             Console.WriteLine("Входной поток завершён.");
-            return amount = 0;
+            return false;
         }
 
         if (decimal.TryParse(input, out amount) && amount > 0)
         {
             Console.WriteLine(amount);
-            return amount;
+            return true;
         }
         else if (amount < 0)
         {
             Console.WriteLine("Число должно быть больше 0");
+            return false;
         }
         else
         {
             Console.WriteLine("Введите число");
+            return false;
         }
     }
     while (true);
@@ -277,7 +253,10 @@ static void BalanceManager(ref decimal balance, ref decimal amount)
                     isRunning = false;
                     break;
                 case 1:
-                    EnteryAmount(ref amount);
+                    if (!EnteryAmount(ref amount))
+                    {
+                        break;
+                    }
                     Deposit(ref balance, amount);
                     Console.WriteLine($"""
                         Пополнение: 
@@ -286,7 +265,10 @@ static void BalanceManager(ref decimal balance, ref decimal amount)
                         """);
                     break;
                 case 2:
-                    EnteryAmount(ref amount);
+                    if (!EnteryAmount(ref amount))
+                    {
+                        break;
+                    }
                     if (TryWithdraw(ref balance, amount))
                     {
                         Console.WriteLine($"""
@@ -369,12 +351,9 @@ static void RunUserSearch()
     Console.WriteLine($"999 {TryFindUser(users, 999, out name)} {name}");
 }
 
-static bool TryFindUser(Dictionary<int, string> users, int id, out string? name){
-    if (users.TryGetValue(id, out name))
-    {
-        return true;
-    }
-    return false;
+static bool TryFindUser(Dictionary<int, string> users, int id, out string name)
+{
+    return users.TryGetValue(id, out name);
 }
 
 Console.WriteLine();
@@ -394,9 +373,11 @@ static void RunTaskManager()
 {
     Dictionary<int, string> tasks = [];
     HashSet<int> completedTasks = [];
+    List<string> errorCompleteTask = [];
     bool isRunning = true;
     string? input;
     int selectedOperation;
+    int taskId;
 
     int nextId = 1;
 
@@ -429,10 +410,7 @@ static void RunTaskManager()
                 isRunning = false;
                 break;
             case 1:
-                if (!TryParsePositiveInt(out input, 
-                                         ref isRunning, 
-                                         "Добавление задачи.", 
-                                         "Введите наименование задачи"))
+                if(!ReadUserInput(out input, ref isRunning, "Добавление задачи.", "Введите наименование задачи"))
                 {
                     break;
                 }
@@ -447,39 +425,74 @@ static void RunTaskManager()
                 }
                 break;
             case 3:
-                if (!TryParsePositiveInt(out input, 
-                                         ref isRunning, 
-                                         "Найти задачу по ID.", 
-                                         "Введите ID задачи"))
+                string titleTask = "";
+
+                if(!ReadUserInput(out input, ref isRunning, "Найти задачу по ID.", "Введите ID задачи"))
                 {
                     break;
                 }
 
-                TryFindTask(tasks, input);
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (TryFindTask(tasks, taskId, ref titleTask))
+                {
+                    Console.WriteLine(titleTask);
+                }
+                else
+                {
+                    Console.WriteLine("Задача не найдена.");
+                }
 
                 break;
             case 4:
-                if (!TryParsePositiveInt(out input, 
-                                         ref isRunning, 
-                                         "Выполнить задание.", 
-                                         "Введите номер задачи которую нужно отметить выполненой"))
+                if(!ReadUserInput(out input, ref isRunning, "Выполнить задание.", "Введите ID задачи которую нужно отметить выполненой"))
                 {
                     break;
                 }
 
-                CompleteTask(tasks, completedTasks, input);
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (CompleteTask(tasks, completedTasks, input, taskId, errorCompleteTask))
+                {
+                    Console.WriteLine($"Задача с номером {taskId} отмечена выполенной");
+                }
+                else
+                {
+                    foreach (var item in errorCompleteTask)
+                    {
+                        Console.WriteLine(item);
+                    }
+                }
 
                 break;
             case 5:
-                if (!TryParsePositiveInt(out input, 
-                                         ref isRunning, 
-                                         "Удаление задачи.", 
-                                         "Введите ID задачи"))
+                if(!ReadUserInput(out input, ref isRunning, "Удаление задачи.", "Введите ID задачи"))
                 {
                     break;
                 }
 
-                DeleteTask(tasks, completedTasks, input);
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (DeleteTask(tasks, completedTasks, input, taskId))
+                {
+                    Console.WriteLine($"Задачи с номером {taskId} была удалена.");
+                }
+                else
+                {
+                    Console.WriteLine($"Задачи с номером {taskId} несуществует.");
+                }
                 break;
             case 6:
                 ShowStatistics(tasks, completedTasks);
@@ -511,8 +524,8 @@ static void ShowMenuTaskManager()
         """);
 }
 
-/// <summary>Метод для проверки введенного значения</summary>
-static bool TryParsePositiveInt(out string? input, ref bool isRunning,string title, string description)
+///<summary>Метод для ввода данных</summary>
+static bool ReadUserInput(out string? input, ref bool isRunning, string title, string description)
 {
     Console.WriteLine($"{title}");
     Console.Write($"{description} (если хотите выйти введите Exit): ");
@@ -531,19 +544,31 @@ static bool TryParsePositiveInt(out string? input, ref bool isRunning,string tit
         Console.WriteLine("Не допустимые символы");
         return false;
     }
-
     if (input.ToLower() == "exit")
     {
         Console.WriteLine("выход из данного шага");
         return false;
     }
-
     return true;
 }
 
+/// <summary>Метод для проверки введенного значения, чтобы тип был int</summary>
+static bool TryParsePositiveInt(string? input, out int number)
+{
+    if (int.TryParse(input, out number))
+    {
+        if (number < 0)
+        {
+            return false;
+        }
+        return true;
+    }
+    return false;
+}
+
 ///<summary>Метод добавления задачи</summary>
-static void AddTask(Dictionary<int, string> tasks, 
-                    string input, 
+static void AddTask(Dictionary<int, string> tasks,
+                    string input,
                     ref int nextId)
 {
     tasks.Add(nextId, input);
@@ -551,96 +576,58 @@ static void AddTask(Dictionary<int, string> tasks,
 }
 
 /// <summary>Метод поиска задач по ID</summary>
-static bool TryFindTask(Dictionary<int, string> tasks, string input )
+static bool TryFindTask(Dictionary<int, string> tasks, int taskId, ref string titleTask)
 {
-    if (int.TryParse(input, out int numberID))
+    if (tasks.TryGetValue(taskId, out string? task))
     {
-        if (tasks.TryGetValue(numberID, out string? task))
-        {
-            Console.WriteLine(task);
-            return true;
-        }else if (numberID > 0)
-        {
-            Console.WriteLine("Неверный ID");
-            return false;
-        }
-        else
-        {
-            Console.WriteLine("Задача не найдена");
-            return false;
-        }
+        titleTask = task;
+        return true;
     }
-    else
-    {
-        Console.WriteLine("Неверный формат ID");
-        return false;
-    }
+    return false;
+
+
 }
 
 /// <summary>Метод для отметки выполнения задачи</summary>
-static bool CompleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, string input)
+static bool CompleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, string input, int taskId, List<string> errorCompleteTask)
 {
-    if (int.TryParse(input, out int numberIDStatus))
+    errorCompleteTask.Clear();
+
+    if (!tasks.ContainsKey(taskId))
     {
-        if (numberIDStatus > 0)
-        {
-            Console.WriteLine("Неверный ID");
-            return false;
-        }
-        if (!tasks.ContainsKey(numberIDStatus))
-        {
-            Console.WriteLine($"Задача с номером {numberIDStatus} не найдена");
-            return false;
-        }
-        if (completedTasks.Add(numberIDStatus))
-        {
-            Console.WriteLine($"Задача с номером {numberIDStatus} отмечена выполенной");
-            return true;
-        }
-        else
-        {
-            Console.WriteLine($"Задача с номером {numberIDStatus} была ранее отмечена выполенной");
-            return false;
-        }
+        errorCompleteTask.Add($"Задача с номером {taskId} не найдена");
+        return false;
+    }
+    if (completedTasks.Add(taskId))
+    {
+        return true;
     }
     else
     {
-        Console.WriteLine("Неверный формат ID");
+        errorCompleteTask.Add($"Задача с номером {taskId} была ранее отмечена выполенной");
         return false;
     }
+
 }
 
 ///<summary>Метод удаления задачи</summary>
-static bool DeleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, string input)
+static bool DeleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, string input, int taskId)
 {
-    if (int.TryParse(input, out int numberIDRemove))
+
+    if (tasks.Remove(taskId))
     {
-        if (numberIDRemove > 0)
-        {
-            Console.WriteLine("Неверный ID");
-            return false;
-        }
-        if (tasks.Remove(numberIDRemove))
-        {
-            completedTasks.Remove(numberIDRemove);
-            Console.WriteLine($"Задачи с номером {numberIDRemove} была удалена.");
-            return true;
-        }
-        else
-        {
-            Console.WriteLine($"Задачи с номером {numberIDRemove} несуществует.");
-            return false;
-        }
+        completedTasks.Remove(taskId);
+        return true;
     }
     else
     {
-        Console.WriteLine("Неверный формат ID");
         return false;
     }
+
 }
 
 /// <summary>Метод для вывода статистики</summary>
-static void ShowStatistics(Dictionary<int, string> tasks, HashSet<int> completedTasks) 
+static void ShowStatistics(Dictionary<int, string> tasks, HashSet<int> completedTasks)
 {
     Console.WriteLine($"""
                 === Статистика ===
