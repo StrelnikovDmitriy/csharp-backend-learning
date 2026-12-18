@@ -420,7 +420,7 @@ static void RunTaskManager()
                 isRunning = false;
                 break;
             case 1:
-                if (!ReadUserInput(out input, ref isRunning, "Добавление задачи.", "Введите наименование задачи"))
+                if (!ReadUserInput(out input, ref isRunning, "Добавление задачи.", "Введите наименование задачи") || input == null)
                 {
                     break;
                 }
@@ -435,7 +435,7 @@ static void RunTaskManager()
                 }
                 break;
             case 3:
-                string titleTask = "";
+                string? titleTask = "";
 
                 if (!ReadUserInput(out input, ref isRunning, "Найти задачу по ID.", "Введите ID задачи"))
                 {
@@ -448,7 +448,7 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (TryFindTask(tasks, taskId, ref titleTask))
+                if (TryFindTask(tasks, taskId, out titleTask))
                 {
                     Console.WriteLine(titleTask);
                 }
@@ -470,16 +470,13 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (CompleteTask(tasks, completedTasks, taskId, ref errorCompleteTask))
+                if (CompleteTask(tasks, completedTasks, taskId, out errorCompleteTask))
                 {
                     Console.WriteLine($"Задача с номером {taskId} отмечена выполенной");
                 }
                 else
                 {
-                    foreach (var item in errorCompleteTask)
-                    {
-                        Console.WriteLine(item);
-                    }
+                    Console.WriteLine(errorCompleteTask);
                 }
 
                 break;
@@ -567,7 +564,7 @@ static bool TryParsePositiveInt(string? input, out int number)
 {
     if (int.TryParse(input, out number))
     {
-        if (number < 0)
+        if (number <= 0)
         {
             return false;
         }
@@ -586,20 +583,13 @@ static void AddTask(Dictionary<int, string> tasks,
 }
 
 /// <summary>Метод поиска задач по ID</summary>
-static bool TryFindTask(Dictionary<int, string> tasks, int taskId, ref string titleTask)
+static bool TryFindTask(Dictionary<int, string> tasks, int taskId, out string? titleTask)
 {
-    if (tasks.TryGetValue(taskId, out string? task))
-    {
-        titleTask = task;
-        return true;
-    }
-    return false;
-
-
+    return tasks.TryGetValue(taskId, out titleTask);
 }
 
 /// <summary>Метод для отметки выполнения задачи</summary>
-static bool CompleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, int taskId, ref string errorCompleteTask)
+static bool CompleteTask(Dictionary<int, string> tasks, HashSet<int> completedTasks, int taskId, out string errorCompleteTask)
 {
     errorCompleteTask = "";
 
