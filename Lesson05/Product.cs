@@ -1,0 +1,31 @@
+﻿#region Задание №1 — Product
+namespace Lesson05;
+
+internal class Product
+{
+    /// <summary>
+    /// Идентификатор
+    /// </summary>
+    public int Id { get; set; }
+
+    /// <summary>
+    /// Название товара
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// Цена
+    /// </summary>
+    public decimal Price { get; set; }
+
+    /// <summary>
+    /// Количество на складе
+    /// </summary>
+    public int Quantity { get; set; }
+
+    /// <summary>
+    /// Доступность товара
+    /// </summary>
+    public bool IsAvailable { get; set; }
+}
+#endregion
