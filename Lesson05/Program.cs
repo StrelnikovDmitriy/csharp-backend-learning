@@ -48,62 +48,76 @@ static void PrintProduct(Product product)
  
  */
 
-Product product1 = new()
-{
-    Id = 1,
-    Name = "Laptop",
-    Price = 1200m,
-    Quantity = 5,
-    IsAvailable = true,
-};
+//Product product1 = new()
+//{
+//    Id = 1,
+//    Name = "Laptop",
+//    Price = 1200m,
+//    Quantity = 5,
+//    IsAvailable = true,
+//};
 
-Product product2 = new()
-{
-    Id = 2,
-    Name = "Pen",
-    Price = 120m,
-    Quantity = 2,
-    IsAvailable = true,
-};
+//Product product2 = new()
+//{
+//    Id = 2,
+//    Name = "Pen",
+//    Price = 120m,
+//    Quantity = 2,
+//    IsAvailable = true,
+//};
 
-Product product3 = new()
-{
-    Id = 3,
-    Name = "Mouse",
-    Price = 100m,
-    Quantity = 15,
-    IsAvailable = true,
-};
+//Product product3 = new()
+//{
+//    Id = 3,
+//    Name = "Mouse",
+//    Price = 100m,
+//    Quantity = 15,
+//    IsAvailable = true,
+//};
 
-Console.WriteLine();
+//Console.WriteLine();
 
-PrintProduct(product1);
-PrintProduct(product2);
-PrintProduct(product3);
+//PrintProduct(product1);
+//PrintProduct(product2);
+//PrintProduct(product3);
 
-product1.Price = 200;
-product2.Quantity -= 1;
-product3.IsAvailable = false;
+//product1.Price = 200;
+//product2.Quantity -= 1;
+//product3.IsAvailable = false;
 
-Console.WriteLine();
-
-
-PrintProduct(product1);
-PrintProduct(product2);
-PrintProduct(product3);
+//Console.WriteLine();
 
 
-static void PrintProduct(Product product)
-{
-    Console.WriteLine($"""
-        === Product ===
-        ID: {product.Id}
-        Name: {product.Name}
-        Price: {product.Price} EUR
-        Quantity: {product.Quantity}
-        Available: {product.IsAvailable}
-        Total cost: {product.Price * product.Quantity} EUR
-        """);
-}
+//PrintProduct(product1);
+//PrintProduct(product2);
+//PrintProduct(product3);
+
+
+//static void PrintProduct(Product product)
+//{
+//    Console.WriteLine($"""
+//        === Product ===
+//        ID: {product.Id}
+//        Name: {product.Name}
+//        Price: {product.Price} EUR
+//        Quantity: {product.Quantity}
+//        Available: {product.IsAvailable}
+//        Total cost: {product.Price * product.Quantity} EUR
+//        """);
+//}
 
 #endregion
+
+#region Урок 5 часть 2 Задание 1
+
+Product laptop = new(1, "Laptop", 1200m, 5);
+Product mouse = new(2, "Mouse", 100m, 15);
+Product keyboard = new(3, "Keyboard", 200m, 0);
+
+Product.PrintProduct(laptop);
+Product.PrintProduct(mouse);
+Product.PrintProduct(keyboard);
+
+
+#endregion
+

@@ -27,5 +27,27 @@ internal class Product
     /// Доступность товара
     /// </summary>
     public bool IsAvailable { get; set; }
+
+    public Product(int id, string name, decimal price, int quantity)
+    {
+        Id = id;
+        Name = name;
+        Price = price;
+        Quantity = quantity;
+        IsAvailable = quantity > 0;
+    }
+
+    public static void PrintProduct(Product product)
+    {
+        Console.WriteLine($"""
+            === Product ===
+            ID: {product.Id}
+            Name: {product.Name}
+            Price: {product.Price} EUR
+            Quantity: {product.Quantity}
+            Available: {product.IsAvailable}
+            Total cost: {product.Price * product.Quantity} EUR
+            """);
+    }
 }
 #endregion
