@@ -118,6 +118,13 @@ Product.PrintProduct(laptop);
 Product.PrintProduct(mouse);
 Product.PrintProduct(keyboard);
 
+Console.WriteLine($"{laptop.TrySell(2)}  Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
+Console.WriteLine($"{laptop.TrySell(10)} Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
+Console.WriteLine($"{laptop.TrySell(-1)} Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
+Console.WriteLine($"{laptop.TrySell(0)}  Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
+Console.WriteLine($"{laptop.TrySell(3)}  Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
+Console.WriteLine($"{laptop.TrySell(1)}  Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
+
 
 #endregion
 

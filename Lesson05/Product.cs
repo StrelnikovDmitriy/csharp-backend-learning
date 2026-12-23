@@ -54,9 +54,27 @@ internal class Product
             """);
     }
 
+    /// <summary>
+    /// Подсчет общей стоимости товара 
+    /// </summary>
+    /// <returns>Общую стоимость с типом decimal</returns>
     public decimal GetTotalCost()
     {
         return Price * Quantity;
+    }
+
+    public bool TrySell(int quantity)
+    {
+        if (quantity <= 0 || quantity > Quantity)
+        {
+            return false;
+        }
+
+        Quantity -= quantity;
+
+        IsAvailable = !(Quantity == 0);
+
+        return true;
     }
 }
 #endregion
