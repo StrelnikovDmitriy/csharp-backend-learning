@@ -37,6 +37,10 @@ internal class Product
         IsAvailable = quantity > 0;
     }
 
+    /// <summary>
+    /// Метод выводы инф. о продукте
+    /// </summary>
+    /// <param name="product">Продукт</param>
     public static void PrintProduct(Product product)
     {
         Console.WriteLine($"""
@@ -46,8 +50,13 @@ internal class Product
             Price: {product.Price} EUR
             Quantity: {product.Quantity}
             Available: {product.IsAvailable}
-            Total cost: {product.Price * product.Quantity} EUR
+            Total cost: {product.GetTotalCost()} EUR
             """);
+    }
+
+    public decimal GetTotalCost()
+    {
+        return Price * Quantity;
     }
 }
 #endregion
