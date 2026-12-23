@@ -100,5 +100,15 @@ internal class Product
 
         return true;
     }
+
+    /// <summary>
+    /// Метод проверки цены, цена строго больше нуля
+    /// </summary>
+    /// <param name="price"></param>
+    /// <returns></returns>
+    public static bool IsValidPrice(decimal price)
+    {
+        return price > 0;
+    }
 }
 #endregion

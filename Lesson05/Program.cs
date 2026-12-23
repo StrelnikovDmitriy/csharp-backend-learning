@@ -134,7 +134,11 @@ Console.WriteLine($"{laptop.TryRestock(0)}  Количество: {laptop.Quanti
 Console.WriteLine($"{laptop.TryRestock(-1)}  Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
 Console.WriteLine($"{laptop.TryRestock(1)}  Количество: {laptop.Quantity} Статус: {laptop.IsAvailable}");
 
+Console.WriteLine();
 
+Console.WriteLine(Product.IsValidPrice(0m));
+Console.WriteLine(Product.IsValidPrice(-1m));
+Console.WriteLine(Product.IsValidPrice(100m));
 
 #endregion
 
