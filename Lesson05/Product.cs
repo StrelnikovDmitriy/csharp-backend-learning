@@ -63,6 +63,11 @@ internal class Product
         return Price * Quantity;
     }
 
+    /// <summary>
+    /// Метод продажи товара
+    /// </summary>
+    /// <param name="quantity">Количество</param>
+    /// <returns></returns>
     public bool TrySell(int quantity)
     {
         if (quantity <= 0 || quantity > Quantity)
@@ -73,6 +78,25 @@ internal class Product
         Quantity -= quantity;
 
         IsAvailable = !(Quantity == 0);
+
+        return true;
+    }
+
+    /// <summary>
+    /// Метод пополнение склада
+    /// </summary>
+    /// <param name="quantity">Количество</param>
+    /// <returns></returns>
+    public bool TryRestock(int quantity)
+    {
+        if (quantity <= 0)
+        {
+            return false;
+        }
+
+        Quantity += quantity;
+        IsAvailable = Quantity > 0;
+        
 
         return true;
     }
