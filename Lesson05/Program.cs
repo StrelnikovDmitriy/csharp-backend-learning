@@ -92,19 +92,18 @@ static void PrintProduct(Product product)
 //PrintProduct(product2);
 //PrintProduct(product3);
 
-
-//static void PrintProduct(Product product)
-//{
-//    Console.WriteLine($"""
-//        === Product ===
-//        ID: {product.Id}
-//        Name: {product.Name}
-//        Price: {product.Price} EUR
-//        Quantity: {product.Quantity}
-//        Available: {product.IsAvailable}
-//        Total cost: {product.Price * product.Quantity} EUR
-//        """);
-//}
+static void PrintProduct(Product product)
+{
+    Console.WriteLine($"""
+            === Product ===
+            ID: {product.Id}
+            Name: {product.Name}
+            Price: {product.Price} EUR
+            Quantity: {product.Quantity}
+            Available: {product.IsAvailable}
+            Total cost: {product.GetTotalCost()} EUR
+            """);
+}
 
 #endregion
 
@@ -114,9 +113,9 @@ Product laptop = new(1, "Laptop", 1200m, 5);
 Product mouse = new(2, "Mouse", 100m, 15);
 Product keyboard = new(3, "Keyboard", 200m, 0);
 
-Product.PrintProduct(laptop);
-Product.PrintProduct(mouse);
-Product.PrintProduct(keyboard);
+PrintProduct(laptop);
+PrintProduct(mouse);
+PrintProduct(keyboard);
 
 Console.WriteLine();
 
@@ -139,6 +138,10 @@ Console.WriteLine();
 Console.WriteLine(Product.IsValidPrice(0m));
 Console.WriteLine(Product.IsValidPrice(-1m));
 Console.WriteLine(Product.IsValidPrice(100m));
+
+Console.WriteLine();
+
+Console.WriteLine(Product.CreatedCount);
 
 #endregion
 

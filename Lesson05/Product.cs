@@ -28,6 +28,8 @@ internal class Product
     /// </summary>
     public bool IsAvailable { get; set; }
 
+    public static int CreatedCount { get; set; } = 0;
+
     public Product(int id, string name, decimal price, int quantity)
     {
         Id = id;
@@ -35,23 +37,8 @@ internal class Product
         Price = price;
         Quantity = quantity;
         IsAvailable = quantity > 0;
-    }
 
-    /// <summary>
-    /// Метод выводы инф. о продукте
-    /// </summary>
-    /// <param name="product">Продукт</param>
-    public static void PrintProduct(Product product)
-    {
-        Console.WriteLine($"""
-            === Product ===
-            ID: {product.Id}
-            Name: {product.Name}
-            Price: {product.Price} EUR
-            Quantity: {product.Quantity}
-            Available: {product.IsAvailable}
-            Total cost: {product.GetTotalCost()} EUR
-            """);
+        CreatedCount++;
     }
 
     /// <summary>
