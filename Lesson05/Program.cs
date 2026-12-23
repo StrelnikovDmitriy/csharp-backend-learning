@@ -145,3 +145,90 @@ Console.WriteLine(Product.CreatedCount);
 
 #endregion
 
+#region Урок 5 часть 3
+
+List<Product> products = [
+    
+    ];
+
+Console.WriteLine();
+foreach (var product in products)
+{
+        PrintProduct(product);
+}
+
+Console.WriteLine();
+
+int CountAvailableProduct = 0;
+
+foreach (var product in products)
+{
+    if (product.IsAvailable)
+    {
+        PrintProduct(product);
+        CountAvailableProduct++;
+    }
+}
+
+Console.WriteLine();
+
+// Расчитать общую стоимость товара
+static decimal CalculateInventoryValue(List<Product> products)
+{
+    decimal totalCost = 0m;
+
+    foreach (var product in products)
+    {
+        totalCost += product.GetTotalCost();
+    }
+
+    return totalCost;
+}
+
+// Расчитать общее количество товара
+static int CalculateTotalQuantity(List<Product> products)
+{
+    int totalQuantity = 0;
+
+    foreach (var product in products)
+    {
+        totalQuantity += product.Quantity;
+    }
+
+    return totalQuantity;
+}
+
+static Product? FindMostExpensiveProduct(List<Product> products)
+{
+    if (products.Count == 0) return null;
+
+
+    Product productHighestPrice = products[0];
+
+    foreach (var product in products)
+    {
+
+        if (product.Price > productHighestPrice.Price)
+        {
+            productHighestPrice = product;
+        }
+    }
+
+    return productHighestPrice;
+}
+
+Console.WriteLine($"Количество наименований: {products.Count}");
+Console.WriteLine($"Доступных наименований: {CountAvailableProduct}");
+Console.WriteLine($"Недоступных наименований: {products.Count - CountAvailableProduct}");
+
+Console.WriteLine();
+
+Console.WriteLine($"Количество единиц товара: {CalculateTotalQuantity(products)}");
+Console.WriteLine($"Общая стоимость склада: {CalculateInventoryValue(products)}");
+
+Console.WriteLine();
+Console.WriteLine($"Самый дорогой товар: {FindMostExpensiveProduct(products)?.Name}");
+Console.WriteLine($"Цена: {FindMostExpensiveProduct(products)?.Price} EUR");
+
+Console.WriteLine();
+#endregion
