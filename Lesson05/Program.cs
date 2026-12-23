@@ -231,4 +231,385 @@ Console.WriteLine($"Самый дорогой товар: {FindMostExpensiveProd
 Console.WriteLine($"Цена: {FindMostExpensiveProduct(products)?.Price} EUR");
 
 Console.WriteLine();
+
+
+Console.WriteLine("=== Task Manager ===");
+Console.WriteLine();
+
+TaskItem task = new(1, "Изучить ООП");
+
+Console.WriteLine(task.isCompleted);
 #endregion
+
+RunTaskManager();
+
+static void RunTaskManager()
+{
+    Dictionary<int, TaskItem> tasks = [];
+    //HashSet<int> completedTasks = [];
+    string errorCompleteTask = "";
+    bool isRunning = true;
+    string? input;
+    int selectedOperation;
+    int taskId;
+
+    int nextId = 1;
+
+    do
+    {
+        ShowMenuTaskManager();
+
+        Console.WriteLine();
+        Console.Write("Выберите действие: ");
+        input = Console.ReadLine();
+        Console.WriteLine();
+
+
+        if (input == null)
+        {
+            break;
+        }
+
+        if (!int.TryParse(input, out selectedOperation))
+        {
+            Console.WriteLine("Выберите команду от 0 до 6!!!");
+            Console.WriteLine();
+            continue;
+        }
+
+        switch (selectedOperation)
+        {
+            case 0:
+                Console.WriteLine("Программа завершина.");
+                isRunning = false;
+                break;
+            case 1:
+                if (!ReadUserInput(out input, ref isRunning, "Добавление задачи.", "Введите наименование задачи") || input == null)
+                {
+                    break;
+                }
+
+                AddTask(tasks, input, ref nextId);
+
+                break;
+            case 2:
+                if (!ShowTasks(tasks))
+                {
+                    break;
+                }
+                break;
+            case 3:
+                TaskItem? task;
+
+                if (!ReadUserInput(out input, ref isRunning, "Найти задачу по ID.", "Введите ID задачи"))
+                {
+                    break;
+                }
+
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (TryFindTask(tasks, taskId, out task))
+                {
+                    Console.WriteLine(task.Title);
+                }
+                else
+                {
+                    Console.WriteLine("Задача не найдена.");
+                }
+
+                break;
+            case 4:
+                if (!ReadUserInput(out input, ref isRunning, "Выполнить задание.", "Введите ID задачи которую нужно отметить выполненой"))
+                {
+                    break;
+                }
+
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (CompleteTask(tasks, taskId, out errorCompleteTask))
+                {
+                    Console.WriteLine($"Задача с номером {taskId} отмечена выполенной");
+                }
+                else
+                {
+                    Console.WriteLine(errorCompleteTask);
+                }
+
+                break;
+            case 5:
+                if (!ReadUserInput(out input, ref isRunning, "Удаление задачи.", "Введите ID задачи"))
+                {
+                    break;
+                }
+
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (DeleteTask(tasks, taskId))
+                {
+                    Console.WriteLine($"Задачи с номером {taskId} была удалена.");
+                }
+                else
+                {
+                    Console.WriteLine($"Задачи с номером {taskId} несуществует.");
+                }
+                break;
+            case 6:
+                ShowStatistics(tasks);
+                break;
+            case 7:
+                if (!ReadUserInput(out input, ref isRunning, "Вернуть задачу в работу.", "Введите ID задачи которую нужно вернуть в работу"))
+                {
+                    break;
+                }
+
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (ReopenTask(tasks, taskId, out errorCompleteTask))
+                {
+                    Console.WriteLine($"Задача с номером {taskId} возвращена в работу");
+                }
+                else
+                {
+                    Console.WriteLine(errorCompleteTask);
+                }
+                break;
+            case 8:
+                if (!ReadUserInput(out input, ref isRunning, "Переименовать задачу.", "Введите ID задачи которую нужно переименовать"))
+                {
+                    break;
+                }
+
+                if (!TryParsePositiveInt(input, out taskId))
+                {
+                    Console.WriteLine("Неверный ID.");
+                    break;
+                }
+
+                if (!ReadUserInput(out input, ref isRunning, "Переименовать задачу.", "Введите новое имя"))
+                {
+                    break;
+                }
+
+                if (RenameTask(tasks, taskId, out errorCompleteTask, input))
+                {
+                    Console.WriteLine($"Задача с номером {taskId} переимнована");
+                }
+                else
+                {
+                    Console.WriteLine(errorCompleteTask);
+                }
+                break;
+            default:
+                Console.WriteLine("Выберите команду от 0 до 6!!!");
+                Console.WriteLine();
+                break;
+        }
+
+
+
+    } while (isRunning);
+}
+
+/// <summary>Метод для вывода меню</summary>
+static void ShowMenuTaskManager()
+{
+    Console.WriteLine();
+    Console.WriteLine("""
+        === Диспетчер задач ===
+        1. Добавить задачу
+        2. Показать все задачи
+        3. Найти задачу по ID
+        4. Выполнить задание
+        5. Удалить задание
+        6. Показать статистику
+        7. Вернуть задачу в работу
+        8. Переименовать задачу
+        0. Выход
+        """);
+}
+
+///<summary>Метод для ввода данных</summary>
+static bool ReadUserInput(out string? input, ref bool isRunning, string title, string description)
+{
+    Console.WriteLine($"{title}");
+    Console.Write($"{description} (если хотите выйти введите Exit): ");
+    input = Console.ReadLine();
+    Console.WriteLine();
+
+    if (input == null)
+    {
+        isRunning = false;
+        Console.WriteLine("Конец входного потока");
+        return false;
+    }
+
+    if (String.IsNullOrWhiteSpace(input))
+    {
+        Console.WriteLine("Не допустимые символы");
+        return false;
+    }
+    if (input.ToLower() == "exit")
+    {
+        Console.WriteLine("выход из данного шага");
+        return false;
+    }
+    return true;
+}
+
+/// <summary>Метод для проверки введенного значения, чтобы тип был int</summary>
+static bool TryParsePositiveInt(string? input, out int number)
+{
+
+    return int.TryParse(input, out number) && number >= 0;
+}
+
+///<summary>Метод добавления задачи</summary>
+static void AddTask(Dictionary<int, TaskItem> tasks,
+                    string input,
+                    ref int nextId)
+{
+    tasks.Add(nextId, new(nextId, input));
+    nextId++;
+}
+
+/// <summary>Метод поиска задач по ID</summary>
+static bool TryFindTask(Dictionary<int, TaskItem> tasks, int taskId, out TaskItem? task)
+{
+    return tasks.TryGetValue(taskId, out task);
+}
+
+/// <summary>Метод для отметки выполнения задачи</summary>
+static bool CompleteTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask)
+{
+    TaskItem? task = null;
+
+    if(!FindTask(tasks, ref task, taskId, out errorCompleteTask))
+    {
+        errorCompleteTask = $"Задача с номером {taskId} не найдена";
+        return false;
+    }
+
+    if (task.TryComplete())
+    {
+        return true;
+    }
+    else
+    {
+        errorCompleteTask = $"Задача с номером {taskId} была ранее отмечена выполенной";
+        return false;
+    }
+
+}
+
+/// <summary>Метод для возвращения задачи в работу</summary>
+static bool ReopenTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask)
+{
+    TaskItem? task = null;
+
+    if (FindTask(tasks, ref task, taskId, out errorCompleteTask) && task.TryReopen())
+    {
+        return true;
+    }
+    else
+    {
+        errorCompleteTask = $"Задача с номером {taskId} была ранее возвращена в работу";
+        return false;
+    }
+}
+
+static bool RenameTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask, string input)
+{
+    TaskItem? task = null;
+
+    if (FindTask(tasks, ref task, taskId, out errorCompleteTask) && task.TryRename(input))
+    {
+        return true;
+    }
+    else
+    {
+        errorCompleteTask = $"Задача с номером {taskId} была ранее возвращена в работу";
+        return false;
+    }
+}
+
+static bool FindTask(Dictionary<int, TaskItem> tasks, ref TaskItem task, int taskId, out string errorCompleteTask)
+{
+    errorCompleteTask = "";
+
+    if (!tasks.ContainsKey(taskId))
+    {
+        errorCompleteTask = $"Задача с номером {taskId} не найдена";
+        return false;
+    }
+
+    tasks.TryGetValue(taskId, out task);
+
+    if (task == null)
+    {
+        return false;
+    }
+
+    return true;
+}
+
+///<summary>Метод удаления задачи</summary>
+static bool DeleteTask(Dictionary<int, TaskItem> tasks, int taskId)
+{
+
+    return tasks.Remove(taskId);
+
+}
+
+/// <summary>Метод для вывода статистики</summary>
+static void ShowStatistics(Dictionary<int, TaskItem> tasks)
+{
+    int completedTasks = 0;
+    foreach(var task in tasks)
+    {
+        if(task.Value.isCompleted){
+            completedTasks++;
+        }
+    }
+
+    Console.WriteLine($"""
+                === Статистика ===
+                Всего задач: {tasks.Count}
+                Выполненных: {completedTasks}
+                В работе: {tasks.Count - completedTasks}
+                Процент выполнения: {(tasks.Count == 0 ? 0 : (double)completedTasks / tasks.Count):P2}
+                """);
+}
+
+/// <summary>Метод для вывода всех задач</summary>
+static bool ShowTasks(Dictionary<int, TaskItem> tasks)
+{
+    Console.WriteLine("Показать все задачи.");
+
+    if (tasks.Count == 0)
+    {
+        Console.WriteLine("Список задач пуст.");
+        return false;
+    }
+
+    foreach (var task in tasks)
+    {
+        Console.WriteLine($"{task.Key}: {task.Value.Title} [{task.Value.GetStatus()}]");
+    }
+    return true;
+}
