@@ -28,7 +28,7 @@ internal class Product
     /// </summary>
     public bool IsAvailable { get; set; }
 
-    public static int CreatedCount { get; set; } = 0;
+    public static int CreatedCount { get; set; }
 
     public Product(int id, string name, decimal price, int quantity)
     {
@@ -64,7 +64,7 @@ internal class Product
 
         Quantity -= quantity;
 
-        IsAvailable = !(Quantity == 0);
+        IsAvailable = Quantity > 0;
 
         return true;
     }

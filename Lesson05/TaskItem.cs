@@ -15,7 +15,7 @@ internal class TaskItem
     /// <summary>
     /// Статус выполнения
     /// </summary>
-    public bool isCompleted { get; set; }
+    public bool IsCompleted  { get; set; }
 
     public TaskItem(int id, string title) 
     {
@@ -29,12 +29,12 @@ internal class TaskItem
     /// <returns></returns>
     public bool TryComplete()
     {
-        if (isCompleted)
+        if (IsCompleted )
         {
             return false;
         }
 
-        isCompleted = true;
+        IsCompleted  = true;
         return true;
     }
 
@@ -44,12 +44,12 @@ internal class TaskItem
     /// <returns></returns>
     public bool TryReopen() 
     {
-        if (!isCompleted)
+        if (!IsCompleted )
         {
             return false;
         }
 
-        isCompleted = false;
+        IsCompleted  = false;
         return true;
     }
 
@@ -72,7 +72,7 @@ internal class TaskItem
 
     public string GetStatus()
     {
-        return isCompleted ? "Выполнена" : "В работе";
+        return IsCompleted  ? "Выполнена" : "В работе";
     }
 
 

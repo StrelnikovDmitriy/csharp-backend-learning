@@ -148,7 +148,11 @@ Console.WriteLine(Product.CreatedCount);
 #region Урок 5 часть 3
 
 List<Product> products = [
-    
+    new(1, "Laptop", 1200m, 5),
+    new(2, "Mouse", 100m, 15),
+    new(3, "Keyboard", 200m, 0),
+    new(4, "Monitor", 500m, 3),
+    new(5, "Headphones", 150m, 2)
     ];
 
 Console.WriteLine();
@@ -159,14 +163,14 @@ foreach (var product in products)
 
 Console.WriteLine();
 
-int CountAvailableProduct = 0;
+int countAvailableProduct = 0;
 
 foreach (var product in products)
 {
     if (product.IsAvailable)
     {
         PrintProduct(product);
-        CountAvailableProduct++;
+        countAvailableProduct++;
     }
 }
 
@@ -218,8 +222,8 @@ static Product? FindMostExpensiveProduct(List<Product> products)
 }
 
 Console.WriteLine($"Количество наименований: {products.Count}");
-Console.WriteLine($"Доступных наименований: {CountAvailableProduct}");
-Console.WriteLine($"Недоступных наименований: {products.Count - CountAvailableProduct}");
+Console.WriteLine($"Доступных наименований: {countAvailableProduct}");
+Console.WriteLine($"Недоступных наименований: {products.Count - countAvailableProduct}");
 
 Console.WriteLine();
 
@@ -227,18 +231,19 @@ Console.WriteLine($"Количество единиц товара: {CalculateTo
 Console.WriteLine($"Общая стоимость склада: {CalculateInventoryValue(products)}");
 
 Console.WriteLine();
-Console.WriteLine($"Самый дорогой товар: {FindMostExpensiveProduct(products)?.Name}");
-Console.WriteLine($"Цена: {FindMostExpensiveProduct(products)?.Price} EUR");
+var resultFindProduct = FindMostExpensiveProduct(products);
+if(resultFindProduct != null)
+{
+    Console.WriteLine($"Самый дорогой товар: {resultFindProduct.Name}");
+    Console.WriteLine($"Цена: {resultFindProduct.Price} EUR");
+}
+
 
 Console.WriteLine();
 
 
 Console.WriteLine("=== Task Manager ===");
 Console.WriteLine();
-
-TaskItem task = new(1, "Изучить ООП");
-
-Console.WriteLine(task.isCompleted);
 #endregion
 
 RunTaskManager();
@@ -312,7 +317,7 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (TryFindTask(tasks, taskId, out task))
+                if (TryFindTask(tasks, taskId, out task) && task != null)
                 {
                     Console.WriteLine(task.Title);
                 }
@@ -369,7 +374,7 @@ static void RunTaskManager()
                 ShowStatistics(tasks);
                 break;
             case 7:
-                if (!ReadUserInput(out input, ref isRunning, "Вернуть задачу в работу.", "Введите ID задачи которую нужно вернуть в работу"))
+                if (!ReadUserInput(out input, ref isRunning, "Вернуть задачу в работу.", "Введите ID задачи которую нужно вернуть в работу") && input == null)
                 {
                     break;
                 }
@@ -390,7 +395,7 @@ static void RunTaskManager()
                 }
                 break;
             case 8:
-                if (!ReadUserInput(out input, ref isRunning, "Переименовать задачу.", "Введите ID задачи которую нужно переименовать"))
+                if (!ReadUserInput(out input, ref isRunning, "Переименовать задачу.", "Введите ID задачи которую нужно переименовать") || input == null)
                 {
                     break;
                 }
@@ -401,7 +406,7 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (!ReadUserInput(out input, ref isRunning, "Переименовать задачу.", "Введите новое имя"))
+                if (!ReadUserInput(out input, ref isRunning, "Переименовать задачу.", "Введите новое имя") || input == null)
                 {
                     break;
                 }
@@ -416,7 +421,7 @@ static void RunTaskManager()
                 }
                 break;
             default:
-                Console.WriteLine("Выберите команду от 0 до 6!!!");
+                Console.WriteLine("Выберите команду от 0 до 8!!!");
                 Console.WriteLine();
                 break;
         }
@@ -476,7 +481,7 @@ static bool ReadUserInput(out string? input, ref bool isRunning, string title, s
 static bool TryParsePositiveInt(string? input, out int number)
 {
 
-    return int.TryParse(input, out number) && number >= 0;
+    return int.TryParse(input, out number) && number > 0;
 }
 
 ///<summary>Метод добавления задачи</summary>
@@ -485,6 +490,16 @@ static void AddTask(Dictionary<int, TaskItem> tasks,
                     ref int nextId)
 {
     tasks.Add(nextId, new(nextId, input));
+
+    Console.WriteLine();
+    Console.WriteLine($"""
+        === Создана задача ===
+
+        ID: {nextId}
+        Название: {input}
+        Статус: В работе
+        """);
+
     nextId++;
 }
 
@@ -498,8 +513,10 @@ static bool TryFindTask(Dictionary<int, TaskItem> tasks, int taskId, out TaskIte
 static bool CompleteTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask)
 {
     TaskItem? task = null;
+    errorCompleteTask = "";
 
-    if(!FindTask(tasks, ref task, taskId, out errorCompleteTask))
+
+    if (!TryFindTask(tasks, taskId, out task) || task == null)
     {
         errorCompleteTask = $"Задача с номером {taskId} не найдена";
         return false;
@@ -521,8 +538,15 @@ static bool CompleteTask(Dictionary<int, TaskItem> tasks, int taskId, out string
 static bool ReopenTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask)
 {
     TaskItem? task = null;
+    errorCompleteTask = "";
 
-    if (FindTask(tasks, ref task, taskId, out errorCompleteTask) && task.TryReopen())
+    if (!TryFindTask(tasks, taskId, out task) || task == null)
+    {
+        errorCompleteTask = $"Задача с номером {taskId} не найдена";
+        return false;
+    }
+
+    if (task.TryReopen())
     {
         return true;
     }
@@ -536,36 +560,24 @@ static bool ReopenTask(Dictionary<int, TaskItem> tasks, int taskId, out string e
 static bool RenameTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask, string input)
 {
     TaskItem? task = null;
-
-    if (FindTask(tasks, ref task, taskId, out errorCompleteTask) && task.TryRename(input))
-    {
-        return true;
-    }
-    else
-    {
-        errorCompleteTask = $"Задача с номером {taskId} была ранее возвращена в работу";
-        return false;
-    }
-}
-
-static bool FindTask(Dictionary<int, TaskItem> tasks, ref TaskItem task, int taskId, out string errorCompleteTask)
-{
     errorCompleteTask = "";
 
-    if (!tasks.ContainsKey(taskId))
+
+    if (!TryFindTask(tasks, taskId, out task) || task == null)
     {
         errorCompleteTask = $"Задача с номером {taskId} не найдена";
         return false;
     }
 
-    tasks.TryGetValue(taskId, out task);
-
-    if (task == null)
+    if (task.TryRename(input))
     {
+        return true;
+    }
+    else
+    {
+        errorCompleteTask = $"Задача с номером {taskId} не удалось переименовать";
         return false;
     }
-
-    return true;
 }
 
 ///<summary>Метод удаления задачи</summary>
@@ -582,7 +594,7 @@ static void ShowStatistics(Dictionary<int, TaskItem> tasks)
     int completedTasks = 0;
     foreach(var task in tasks)
     {
-        if(task.Value.isCompleted){
+        if(task.Value.IsCompleted ){
             completedTasks++;
         }
     }
