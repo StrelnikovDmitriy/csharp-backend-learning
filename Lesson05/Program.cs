@@ -294,7 +294,9 @@ static void RunTaskManager()
                     break;
                 }
 
-                AddTask(tasks, input, ref nextId);
+                TaskItem createdTask = AddTask(tasks, input, ref nextId);
+
+                PrintTask(createdTask);
 
                 break;
             case 2:
@@ -494,15 +496,17 @@ static bool TryParsePositiveInt(string? input, out int number)
 }
 
 ///<summary>Метод добавления задачи</summary>
-static void AddTask(Dictionary<int, TaskItem> tasks,
-                    string input,
-                    ref int nextId)
+static TaskItem AddTask(
+    Dictionary<int, TaskItem> tasks,
+    string title,
+    ref int nextId)
 {
-    tasks.Add(nextId, new(nextId, input));
-    PrintTask(tasks[nextId]);
+    TaskItem task = new(nextId, title);
 
+    tasks.Add(task.Id, task);
     nextId++;
 
+    return task;
 }
 
 /// <summary>Метод поиска задач по ID</summary>
