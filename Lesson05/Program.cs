@@ -252,7 +252,7 @@ static void RunTaskManager()
 {
     Dictionary<int, TaskItem> tasks = [];
     //HashSet<int> completedTasks = [];
-    string errorCompleteTask = "";
+    string errorMessage= "";
     bool isRunning = true;
     string? input;
     int selectedOperation;
@@ -277,7 +277,7 @@ static void RunTaskManager()
 
         if (!int.TryParse(input, out selectedOperation))
         {
-            Console.WriteLine("Выберите команду от 0 до 6!!!");
+            Console.WriteLine("Выберите команду от 0 до 8!!!");
             Console.WriteLine();
             continue;
         }
@@ -298,10 +298,7 @@ static void RunTaskManager()
 
                 break;
             case 2:
-                if (!ShowTasks(tasks))
-                {
-                    break;
-                }
+                ShowTasks(tasks);
                 break;
             case 3:
                 TaskItem? task;
@@ -319,7 +316,7 @@ static void RunTaskManager()
 
                 if (TryFindTask(tasks, taskId, out task) && task != null)
                 {
-                    Console.WriteLine(task.Title);
+                    PrintTask(task);
                 }
                 else
                 {
@@ -339,13 +336,13 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (CompleteTask(tasks, taskId, out errorCompleteTask))
+                if (CompleteTask(tasks, taskId, out errorMessage))
                 {
                     Console.WriteLine($"Задача с номером {taskId} отмечена выполенной");
                 }
                 else
                 {
-                    Console.WriteLine(errorCompleteTask);
+                    Console.WriteLine(errorMessage);
                 }
 
                 break;
@@ -374,7 +371,7 @@ static void RunTaskManager()
                 ShowStatistics(tasks);
                 break;
             case 7:
-                if (!ReadUserInput(out input, ref isRunning, "Вернуть задачу в работу.", "Введите ID задачи которую нужно вернуть в работу") && input == null)
+                if (!ReadUserInput(out input, ref isRunning, "Вернуть задачу в работу.", "Введите ID задачи которую нужно вернуть в работу") || input == null)
                 {
                     break;
                 }
@@ -385,13 +382,13 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (ReopenTask(tasks, taskId, out errorCompleteTask))
+                if (ReopenTask(tasks, taskId, out errorMessage))
                 {
                     Console.WriteLine($"Задача с номером {taskId} возвращена в работу");
                 }
                 else
                 {
-                    Console.WriteLine(errorCompleteTask);
+                    Console.WriteLine(errorMessage);
                 }
                 break;
             case 8:
@@ -411,13 +408,13 @@ static void RunTaskManager()
                     break;
                 }
 
-                if (RenameTask(tasks, taskId, out errorCompleteTask, input))
+                if (RenameTask(tasks, taskId, out errorMessage, input))
                 {
                     Console.WriteLine($"Задача с номером {taskId} переимнована");
                 }
                 else
                 {
-                    Console.WriteLine(errorCompleteTask);
+                    Console.WriteLine(errorMessage);
                 }
                 break;
             default:
@@ -446,6 +443,18 @@ static void ShowMenuTaskManager()
         7. Вернуть задачу в работу
         8. Переименовать задачу
         0. Выход
+        """);
+}
+
+static void PrintTask(TaskItem task)
+{
+    Console.WriteLine();
+    Console.WriteLine($"""
+        === Задача ===
+
+        ID: {task.Id}
+        Название: {task.Title}
+        Статус: {task.GetStatus()}
         """);
 }
 
@@ -490,17 +499,10 @@ static void AddTask(Dictionary<int, TaskItem> tasks,
                     ref int nextId)
 {
     tasks.Add(nextId, new(nextId, input));
-
-    Console.WriteLine();
-    Console.WriteLine($"""
-        === Создана задача ===
-
-        ID: {nextId}
-        Название: {input}
-        Статус: В работе
-        """);
+    PrintTask(tasks[nextId]);
 
     nextId++;
+
 }
 
 /// <summary>Метод поиска задач по ID</summary>
@@ -510,72 +512,75 @@ static bool TryFindTask(Dictionary<int, TaskItem> tasks, int taskId, out TaskIte
 }
 
 /// <summary>Метод для отметки выполнения задачи</summary>
-static bool CompleteTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask)
+static bool CompleteTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorMessage)
 {
     TaskItem? task = null;
-    errorCompleteTask = "";
+    errorMessage= "";
 
 
     if (!TryFindTask(tasks, taskId, out task) || task == null)
     {
-        errorCompleteTask = $"Задача с номером {taskId} не найдена";
+        errorMessage= $"Задача с номером {taskId} не найдена";
         return false;
     }
 
     if (task.TryComplete())
     {
+        PrintTask(task);
         return true;
     }
     else
     {
-        errorCompleteTask = $"Задача с номером {taskId} была ранее отмечена выполенной";
+        errorMessage= $"Задача с номером {taskId} была ранее отмечена выполенной";
         return false;
     }
 
 }
 
 /// <summary>Метод для возвращения задачи в работу</summary>
-static bool ReopenTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask)
+static bool ReopenTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorMessage)
 {
     TaskItem? task = null;
-    errorCompleteTask = "";
+    errorMessage= "";
 
     if (!TryFindTask(tasks, taskId, out task) || task == null)
     {
-        errorCompleteTask = $"Задача с номером {taskId} не найдена";
+        errorMessage= $"Задача с номером {taskId} не найдена";
         return false;
     }
 
     if (task.TryReopen())
     {
+        PrintTask(task);
         return true;
     }
     else
     {
-        errorCompleteTask = $"Задача с номером {taskId} была ранее возвращена в работу";
+        errorMessage= $"Задача с номером {taskId} уже находится в работе.";
         return false;
     }
 }
 
-static bool RenameTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorCompleteTask, string input)
+static bool RenameTask(Dictionary<int, TaskItem> tasks, int taskId, out string errorMessage, string input)
 {
     TaskItem? task = null;
-    errorCompleteTask = "";
+    errorMessage= "";
 
 
     if (!TryFindTask(tasks, taskId, out task) || task == null)
     {
-        errorCompleteTask = $"Задача с номером {taskId} не найдена";
+        errorMessage= $"Задача с номером {taskId} не найдена";
         return false;
     }
 
     if (task.TryRename(input))
     {
+        PrintTask(task);
         return true;
     }
     else
     {
-        errorCompleteTask = $"Задача с номером {taskId} не удалось переименовать";
+        errorMessage= $"Задача с номером {taskId} не удалось переименовать";
         return false;
     }
 }
