@@ -1,35 +1,37 @@
 ﻿using Lesson06;
 
-BankAccount account = new();
+BankAccount account = new(1, "Alex");
 
-account.TryDeposit(1000m);
+Console.WriteLine(account.TryDeposit(1000m));
 PrintAccount(account);
-account.TryDeposit(-100m);
+Console.WriteLine(account.TryDeposit(-100m));
 PrintAccount(account);
-account.TryDeposit(0m);
+Console.WriteLine(account.TryDeposit(0m));
 PrintAccount(account);
-account.TryWithdraw(300m);
+Console.WriteLine(account.TryWithdraw(300m));
 PrintAccount(account);
-account.TryWithdraw(1000m);
+Console.WriteLine(account.TryWithdraw(1000m));
 PrintAccount(account);
-account.TryWithdraw(-100m);
+Console.WriteLine(account.TryWithdraw(-100m));
 PrintAccount(account);
-account.TryWithdraw(0m);
+Console.WriteLine(account.TryWithdraw(0m));
 PrintAccount(account);
-account.TryWithdraw(700m);
+Console.WriteLine(account.TryWithdraw(700m));
 PrintAccount(account);
-account.TryWithdraw(1m);
+Console.WriteLine(account.TryWithdraw(1m));
 PrintAccount(account);
 
-account.TryChangeOwner(null);
+Console.WriteLine(account.TryChangeOwner(null));
 PrintAccount(account);
-account.TryChangeOwner("");
+Console.WriteLine(account.TryChangeOwner(""));
 PrintAccount(account);
-account.TryChangeOwner("   ");
+Console.WriteLine(account.TryChangeOwner("   "));
 PrintAccount(account);
-account.TryChangeOwner("A");
+Console.WriteLine(account.TryChangeOwner("A"));
 PrintAccount(account);
-account.TryChangeOwner("  John  ");
+Console.WriteLine(account.TryChangeOwner("  John  "));
+PrintAccount(account);
+Console.WriteLine(account.TryChangeOwner("  J  "));
 PrintAccount(account);
 
 static void PrintAccount(BankAccount account)
@@ -40,4 +42,5 @@ static void PrintAccount(BankAccount account)
         Owner: {account.Owner}
         Balance: {account.Balance}
         """);
+    Console.WriteLine();
 }

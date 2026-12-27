@@ -4,8 +4,14 @@ namespace Lesson06;
 class BankAccount
 {
     public int Id { get; private set; }
-    public string Owner { get; private set; }
+    public string Owner { get; private set; } = "";
     public decimal Balance { get; private set; }
+
+    public BankAccount(int id, string owner)
+    {
+        Id = id;
+        Owner = owner;
+    }
 
     /// <summary>
     /// Метод для пополнения баланса
@@ -58,6 +64,11 @@ class BankAccount
         }
 
         newOwner = newOwner.Trim();
+
+        if (newOwner.Length < 2)
+        {
+            return false;
+        }
 
         Owner = newOwner;
 
