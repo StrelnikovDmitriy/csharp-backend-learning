@@ -3,14 +3,32 @@ namespace Lesson06;
 
 class BankAccount
 {
-    public int Id { get; private set; }
-    public string Owner { get; private set; } = "";
+    public int Id { get; }
+    public string Owner { get; private set; }
     public decimal Balance { get; private set; }
+    public bool HasMoney => Balance > 0;
+    public bool IsEmpty => Balance == 0;
+    public static int CreatedCount { get; private set; }
 
-    public BankAccount(int id, string owner)
+    private BankAccount(int id, string owner)
     {
         Id = id;
         Owner = owner;
+        CreatedCount++;
+    }
+
+    public static bool TryCreate( int id, string? owner, out BankAccount? account)
+    {
+        account = null;
+         
+        if(id <= 0 || !TryChangeOwner(ref owner) || owner == null)
+        {
+            return false;
+        }
+
+        account = new(id, owner);
+
+        return true;
     }
 
     /// <summary>
@@ -29,7 +47,7 @@ class BankAccount
 
         return true;
     }
-    
+
     /// <summary>
     /// Метод для списания с баланса денег
     /// </summary>
@@ -37,11 +55,7 @@ class BankAccount
     /// <returns></returns>
     public bool TryWithdraw(decimal amount)
     {
-        if(amount <= 0)
-        {
-            return false;
-        }
-        if(amount > Balance)
+        if (amount <= 0 || amount > Balance)
         {
             return false;
         }
@@ -56,9 +70,9 @@ class BankAccount
     /// </summary>
     /// <param name="newOwner"></param>
     /// <returns></returns>
-    public bool TryChangeOwner(string? newOwner)
+    private static bool TryChangeOwner(ref string? newOwner)
     {
-        if(String.IsNullOrWhiteSpace(newOwner))
+        if (String.IsNullOrWhiteSpace(newOwner))
         {
             return false;
         }
@@ -70,9 +84,20 @@ class BankAccount
             return false;
         }
 
-        Owner = newOwner;
-
         return true;
 
     }
+    public bool ChangeOwner(string? newOwner)
+    {
+        if (!TryChangeOwner(ref newOwner) || newOwner == null)
+        {
+            return false;
+        }
+
+        Owner = newOwner;
+
+        return true;
+    }
 }
+
+
