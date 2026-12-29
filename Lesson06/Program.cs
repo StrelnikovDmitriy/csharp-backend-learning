@@ -26,6 +26,7 @@ static void PrintTestCreateAccount(int id, string? owner)
         Console.WriteLine($"""
         Ошибка создания пользователя
         Результат: False
+        CreatedCount {BankAccount.CreatedCount}
         """);
     }
 }
@@ -51,8 +52,6 @@ if (BankAccount.TryCreate(1, "Alex", out BankAccount? account) && account != nul
     Console.WriteLine(account.TryWithdraw(700m));
     PrintAccount(account);
     Console.WriteLine(account.TryWithdraw(1m));
-    PrintAccount(account);
-    Console.WriteLine(account.TryWithdraw(-500m));
     PrintAccount(account);
 
     Console.WriteLine(account.TryChangeOwner(null));

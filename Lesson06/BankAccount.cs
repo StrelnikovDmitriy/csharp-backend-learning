@@ -82,7 +82,7 @@ class BankAccount
         return true;
 
     }
-    public static bool TryNormalizeOwnerName(string? newOwner, out string? normolizationNewOwner)
+    private static bool TryNormalizeOwnerName(string? newOwner, out string? normolizationNewOwner)
     {
         normolizationNewOwner = null;
 
