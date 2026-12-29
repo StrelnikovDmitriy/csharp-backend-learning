@@ -20,13 +20,14 @@ class BankAccount
     public static bool TryCreate( int id, string? owner, out BankAccount? account)
     {
         account = null;
-         
-        if(id <= 0 || !TryChangeOwner(ref owner) || owner == null)
+        string? normolizationNewOwner;
+
+        if (id <= 0 || !TryNormalizeOwnerName(owner, out normolizationNewOwner) || normolizationNewOwner == null)
         {
             return false;
         }
 
-        account = new(id, owner);
+        account = new(id, normolizationNewOwner);
 
         return true;
     }
@@ -70,31 +71,32 @@ class BankAccount
     /// </summary>
     /// <param name="newOwner"></param>
     /// <returns></returns>
-    private static bool TryChangeOwner(ref string? newOwner)
+    public bool TryChangeOwner(string? newOwner)
     {
+        string? normolizationNewOwner;
+
+        if(!TryNormalizeOwnerName(newOwner, out normolizationNewOwner) || normolizationNewOwner == null) { return false; }
+
+        Owner = normolizationNewOwner;
+
+        return true;
+
+    }
+    public static bool TryNormalizeOwnerName(string? newOwner, out string? normolizationNewOwner)
+    {
+        normolizationNewOwner = null;
+
         if (String.IsNullOrWhiteSpace(newOwner))
         {
             return false;
         }
 
-        newOwner = newOwner.Trim();
+        normolizationNewOwner = newOwner.Trim();
 
-        if (newOwner.Length < 2)
+        if (normolizationNewOwner.Length < 2)
         {
             return false;
         }
-
-        return true;
-
-    }
-    public bool ChangeOwner(string? newOwner)
-    {
-        if (!TryChangeOwner(ref newOwner) || newOwner == null)
-        {
-            return false;
-        }
-
-        Owner = newOwner;
 
         return true;
     }
